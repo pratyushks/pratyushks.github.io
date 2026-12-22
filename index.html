@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#100c0b">
 <script>document.documentElement.classList.add('js')</script>
 <title>Pratyush Kumar Singh · AI Engineer and Data Scientist</title>
 <meta name="description" content="Pratyush Kumar Singh is an AI Engineer and Data Scientist who builds AI agents, n8n workflows, RAG systems and predictive models.">
@@ -21,7 +23,7 @@
 --gut:max(5vw,18px,calc((100vw - 1600px)/2 + 5vw));
 --spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f);font-optical-sizing:auto}
 a{color:inherit;text-underline-offset:3px}
@@ -29,7 +31,7 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:.98}
 section[id]{scroll-margin-top:0}
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#gl{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none}
 main,header{position:relative;z-index:1}
 .wrap{padding-inline:var(--gut)}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);font:600 16px var(--f);text-decoration:none;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,scale .16s ease-out}
@@ -38,13 +40,16 @@ main,header{position:relative;z-index:1}
 .btn.p{background:var(--ink);color:var(--bg)}
 .btn.p:hover{background:var(--pinkc);border-color:var(--pinkc)}
 
-.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px var(--gut) 22px;background:linear-gradient(#100c0b 30%,#100c0b00)}
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px var(--gut) 20px;background:linear-gradient(#100c0b 0,#100c0b 72%,#100c0b00);pointer-events:none}
+.top>*{pointer-events:auto}
 .top .nm{font-weight:700;letter-spacing:-.01em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .top nav{display:flex;gap:2px;align-items:center;margin-left:auto}
 .top nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;font:600 15px var(--f);text-decoration:none;color:var(--ink);white-space:nowrap}
 .top nav a:hover,.top nav a[aria-current=true]{background:#fff1ea1f}
 @media(max-width:980px){.top nav a.x{display:none}}
-@media(max-width:520px){.top .nm{display:none}}
+.top .nm{white-space:nowrap}
+@media(max-width:520px){.top{gap:8px}.top .nm{font-size:15.5px}.top nav a{padding:0 9px;font-size:14.5px}}
+@media(max-width:350px){.top .nm{font-size:14.5px}.top nav a{padding:0 7px;font-size:14px}}
 
 /* the opening set: five scenes that share one screen, changed by hand or by a timer */
 .stage{position:relative}
@@ -76,9 +81,21 @@ main,header{position:relative;z-index:1}
 .set-s{order:9;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font:600 14.5px var(--f);text-decoration:none;white-space:nowrap}
 @media (max-height:520px) and (min-aspect-ratio:21/20){
  .cap .who,.cap .hint{display:none}
- .cap h1,.cap h2{font-size:clamp(28px,4.6vw,56px)}
- .cap p{font-size:16px}
- .js .cap{top:44%}
+ .cap h1,.cap h2{font-size:clamp(24px,3.7vw,48px)}
+ .cap p{font-size:15.5px;line-height:1.4}
+ .js .cap{top:50%;width:min(48vw,560px);gap:10px}
+ .set-n span{display:none}
+ .set-n b{margin-left:0}
+ .set-n em{display:inline}
+ .set-t button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media (max-height:350px) and (min-aspect-ratio:21/20){
+ .cap h1,.cap h2{font-size:22px}
+ .cap p{font-size:14.5px}
+ .js .cap{width:min(54vw,560px);gap:8px}
+ .cap .btn{min-height:40px;padding:0 15px;font-size:14.5px}
+ .cta{flex-wrap:nowrap;gap:8px}
+ #sprev,#snext{display:none}
 }
 @media (max-aspect-ratio:21/20){
  .js .cap{left:18px;right:18px;width:auto;top:auto;bottom:26px;translate:none;gap:8px}
@@ -86,8 +103,8 @@ main,header{position:relative;z-index:1}
  .cap p{font-size:16px;line-height:1.4}
  .cap .who{font-size:15px}
  @media (max-height:700px){.cap .who{display:none}}
- .js .set{left:18px;right:18px;bottom:auto;top:58px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:0 8px}
- .set-n{grid-column:1;grid-row:1;padding:0}
+ .js .set{left:18px;right:18px;bottom:auto;top:62px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 8px}
+ .set-n{grid-column:1;grid-row:1;padding:0;overflow:hidden;text-overflow:ellipsis}
  .set-n span{display:none}
  .set-n b{margin-left:0}
  .set-n em{display:inline}
@@ -99,6 +116,8 @@ main,header{position:relative;z-index:1}
  .set-x button{width:40px}
  .set-x{grid-column:2;grid-row:1}
  .set-s{grid-column:3;grid-row:1;padding:0 14px}
+ @media (max-width:380px){.set-s .gt{display:none}}
+ @media (max-width:350px){.cta{flex-wrap:nowrap;gap:8px}.cap .btn{padding:0 14px;font-size:15px;white-space:nowrap}}
 }
 
 /* sections that follow */
@@ -203,7 +222,8 @@ main,header{position:relative;z-index:1}
 @keyframes vb{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion: reduce){.live .flow,.live .wave rect,.live .blink,.live .pulse,.live .vbar{animation:none}}
 
-/* sections that keep a shape beside them */
+/* sections that keep a shape beside them; on a tall screen the shape stands in .art, above the text */
+.art{display:none}
 .side{min-height:100svh;display:flex;align-items:center;padding:110px 0 70px}
 .side .wrap{width:100%}
 .side .in{width:min(43vw,600px);display:grid;gap:16px;justify-items:start}
@@ -230,7 +250,8 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
 .proof{display:flex;flex-wrap:wrap;gap:2px 20px;list-style:none;padding:0;margin:0}
 .proof a{font-weight:700;color:var(--pinkc);min-height:44px;display:inline-flex;align-items:center}
 
-.tools{padding:clamp(30px,5vw,80px) 0 clamp(60px,8vw,130px)}
+.tools{padding:clamp(56px,8vw,120px) 0 clamp(60px,8vw,130px)}
+.tools h2{margin-bottom:clamp(22px,3.2vw,48px)}
 .grp{display:grid;grid-template-columns:minmax(200px,.4fr) 1fr;gap:8px clamp(20px,3vw,52px);padding:clamp(18px,2.2vw,30px) 0;border-top:1.5px solid var(--line);align-items:baseline}
 .grp:last-child{border-bottom:1.5px solid var(--line)}
 .grp h3{font-size:clamp(22px,2.3vw,32px);letter-spacing:-.02em;line-height:1.05}
@@ -255,10 +276,13 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
 @media (max-width:380px){.fine{font-size:13.5px;gap:8px 10px}.fine a{padding:0 12px;gap:6px;font-size:13.5px}}
 @media (max-height:520px) and (min-aspect-ratio:21/20){.fine{border-top-color:transparent}}
 @media (max-aspect-ratio:21/20){
- .side{align-items:start;padding:56svh 0 60px}
- .contact{padding:56svh 0 0}
+ .side{align-items:start;min-height:0;padding:84px 0 64px}
+ .contact{padding:84px 0 0}
  .contact .cw{align-items:start;padding-bottom:26px}
  .side .in,.contact .in{width:auto}
+ .js .art{display:block;justify-self:stretch;width:100%;height:min(70vw,44svh)}
+ .js #bin .art{height:min(64vw,42svh)}
+ .js #cin .art{height:min(54vw,36svh);margin-bottom:20px}
 }
 @media (prefers-reduced-motion: reduce){.cap,.btn,.arrows button,.nd,.say span,.stk-b,.stk-b::before,.stk-p,.stk-p li{transition:none!important}.stk-p li{transform:none}}
 </style>
@@ -286,7 +310,7 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
   <div class="cap"><h2>Answers from your own documents.</h2><p>I build RAG systems that answer from a team's own files and pass any question they aren't sure about to a person.</p></div>
   <div class="cap"><h2>Models that see what's next.</h2><p>I build predictive and statistical models, deep learning models and the pipelines around them.</p></div>
   <div class="set" role="group" aria-label="What I build, in five scenes">
-   <a class="set-s" href="#about"><span>Go to About</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+   <a class="set-s" href="#about"><span><span class="gt">Go to </span>About</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
    <p class="set-n"><span>What I build</span><b id="setn">1 of 5</b><em id="setl"> · The stack</em></p>
    <div class="set-t"><button type="button" aria-current="true"><span>The stack</span><i></i></button><button type="button"><span>Agents</span><i></i></button><button type="button"><span>Workflows</span><i></i></button><button type="button"><span>Retrieval</span><i></i></button><button type="button"><span>Models</span><i></i></button></div>
    <div class="set-x"><button type="button" id="sprev" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="snext" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="splay" aria-label="Pause the scenes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div>
@@ -308,15 +332,15 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
 <section class="sec" id="experience" aria-labelledby="xh">
  <div class="wrap">
   <h2 class="big" id="xh">Where I've worked</h2>
-  <p class="sub">I've gone from observability data at Samsung to agents at Neoscript and now data science at Fractal.</p>
+  <p class="sub">I'm a Data Scientist at Fractal Analytics, where I build GenAI applications, predictive models and end-to-end ML pipelines. Before that, I built multi-agent systems and a market intelligence platform at Neoscript, an observability pipeline for microservices at Samsung R&amp;D Institute, and liver cancer prediction models at the National University of Singapore.</p>
   <ol class="tl" id="tl">
    <li class="job"><span class="nd" aria-hidden="true"></span>
     <div><p class="when">Nov 2026 – now</p><p class="role">Data Scientist</p></div>
     <div><h3>Fractal Analytics</h3>
      <ul class="pts">
-      <li>Build GenAI applications with LLMs, retrieval-augmented generation and multi-agent architectures.</li>
-      <li>Combine predictive analytics, statistical modelling and deep learning into AI and ML solutions.</li>
-      <li>Build end-to-end ML pipelines in Python, SQL and PySpark.</li>
+      <li>Built GenAI applications with LLMs, retrieval-augmented generation and multi-agent architectures.</li>
+      <li>Combined predictive analytics, statistical modelling and deep learning into AI and ML solutions.</li>
+      <li>Built end-to-end ML pipelines in Python, SQL and PySpark.</li>
      </ul></div>
    </li>
    <li class="job"><span class="nd" aria-hidden="true"></span>
@@ -414,7 +438,7 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
       <text x="334" y="96" class="s" text-anchor="end">methods</text>
       <text x="344" y="234" class="s" text-anchor="end">findings</text>
       <text x="22" y="234" class="s">sources</text>
-     </svg></div><div class="cb"><p class="tags">LangGraph · LangChain · FastAPI</p><h3>Research-AI</h3><p>Ask a question, and seven LangGraph nodes search and scrape the web, outline the topic, gather expert perspectives and write a structured report.</p><div class="links"><a href="https://github.com/pratyushks/Research-AI" draggable="false">Code ↗</a><div class="stk"><button type="button" class="stk-b" aria-expanded="false" aria-controls="st-research">Tech stack</button><div class="stk-p" id="st-research" role="group" aria-label="Tech stack for Research-AI"><p class="stk-h">Built with</p><ul><li style="--i:0">LangGraph</li><li style="--i:1">LangChain</li><li style="--i:2">FastAPI</li><li style="--i:3">GPT-4o mini</li><li style="--i:4">Llama 3.3 on Groq</li><li style="--i:5">Playwright</li><li style="--i:6">BeautifulSoup</li><li style="--i:7">Firestore vector store</li><li style="--i:8">Gemini embeddings</li><li style="--i:9">React</li><li style="--i:10">Tailwind CSS</li></ul></div></div></div></div></article>
+     </svg></div><div class="cb"><p class="tags">LangGraph · LangChain · FastAPI</p><h3>Research-AI</h3><p>Seven LangGraph nodes take a question, search and scrape the web, outline the topic, gather expert perspectives and write a structured report.</p><div class="links"><a href="https://github.com/pratyushks/Research-AI" draggable="false">Code ↗</a><div class="stk"><button type="button" class="stk-b" aria-expanded="false" aria-controls="st-research">Tech stack</button><div class="stk-p" id="st-research" role="group" aria-label="Tech stack for Research-AI"><p class="stk-h">Built with</p><ul><li style="--i:0">LangGraph</li><li style="--i:1">LangChain</li><li style="--i:2">FastAPI</li><li style="--i:3">GPT-4o mini</li><li style="--i:4">Llama 3.3 on Groq</li><li style="--i:5">Playwright</li><li style="--i:6">BeautifulSoup</li><li style="--i:7">Firestore vector store</li><li style="--i:8">Gemini embeddings</li><li style="--i:9">React</li><li style="--i:10">Tailwind CSS</li></ul></div></div></div></div></article>
   <article class="pc" id="p-invoice"><div class="dg"><svg viewBox="0 0 360 240" role="img" aria-labelledby="iv-t"><title id="iv-t">An invoice goes to an agent that posts what it read in a chat thread. A person replies "approve". The invoice is then filed, a requisition is raised, the receipt is recorded and the invoice is sent to accounts payable.</title>
    <path class="box shd" d="M14 62h38l18 18v76H14z" stroke-linejoin="round"/>
    <rect x="20" y="72" width="30" height="18" rx="3" fill="var(--claret)"/><text x="35" y="85.5" text-anchor="middle" class="oc" font-size="11" font-weight="800">INV</text>
@@ -573,6 +597,7 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
 
 <section class="side r paper" id="research" aria-labelledby="rh">
  <div class="wrap"><div class="in" id="rin">
+  <div class="art" aria-hidden="true"></div>
   <p class="who2">Research paper · IEEE Xplore · RMKMATE 2026</p>
   <h2 id="rh">A Hybrid Deep Learning Framework for Deep Fake Detection Using Temporal and Spatial Features</h2>
   <p class="by"><b>Pratyush Kumar Singh</b>, Kenisha Surana, Akshat Sharma and Maniraj Subramanian Pitchiah</p>
@@ -588,6 +613,7 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
 
 <section class="side build" id="skills" aria-labelledby="bh">
  <div class="wrap"><div class="in" id="bin">
+  <div class="art" aria-hidden="true"></div>
   <h2 id="bh">What should I build for you?</h2>
   <div class="pick" role="tablist" aria-label="What you might ask for">
    <button class="btn" role="tab" id="tab-0" aria-controls="pan-0" aria-selected="true" type="button">Take the busywork off my team</button>
@@ -624,8 +650,9 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
  </div></div>
 </section>
 
-<section class="tools" id="tools" aria-label="Skills, the full list">
+<section class="tools" id="tools" aria-labelledby="th">
  <div class="wrap">
+  <h2 class="big" id="th">Skills</h2>
   <div class="grp"><h3>AI agents and automation</h3><div class="lw"><ul><li>LangChain</li><li>LangGraph</li><li>Multi-agent systems</li><li>n8n workflows</li><li>Workflow automation</li><li>RAG</li><li>FAISS</li><li>Tool calling</li><li>OpenAI</li><li>Gemini</li><li>Groq</li><li>Amazon Nova</li></ul></div></div>
   <div class="grp"><h3>Data science and machine learning</h3><div class="lw"><ul><li>Predictive analytics</li><li>Statistical modelling</li><li>Forecasting</li><li>Feature engineering</li><li>End-to-end ML pipelines</li><li>PySpark</li><li>SQL</li><li>Pandas</li><li>NumPy</li><li>scikit-learn</li><li>PyTorch</li><li>TensorFlow</li><li>Keras</li><li>fastai</li><li>Hugging Face</li></ul></div></div>
   <div class="grp"><h3>Computer vision, speech and language</h3><div class="lw"><ul><li>OpenCV</li><li>YOLOv8</li><li>FaceNet</li><li>MTCNN</li><li>MediaPipe</li><li>Vision Transformers</li><li>Deepgram</li><li>Edge TTS</li><li>Wav2Lip</li><li>NLTK</li><li>spaCy</li></ul></div></div>
@@ -635,6 +662,7 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
 
 <section class="contact" id="contact" aria-labelledby="ch">
  <div class="wrap cw"><div class="in" id="cin">
+  <div class="art" aria-hidden="true"></div>
   <h2 id="ch">Got a process to automate or data to model?</h2>
   <p class="pile">That's the stack from the top of the page, sorted by colour. Send me yours.</p>
   <a class="mail" href="mailto:pratyushs570@gmail.com">pratyushs570@gmail.com</a>
@@ -976,26 +1004,51 @@ const TILT = [.36, .34, .38, .34, .34, 0, 0, .14, .3, .26, .3, .26], SPIN = [0, 
 const HW = [1.16, 1.34, 1.42, 1.22, 1.3, 1, 1, 1.34, 1.42, 1.38, 1.3, 1.16], HH = [1.04, .98, .84, 1.0, .96, 1, 1, 1.02, .86, .76, .84, 1.0];
 /* the page as a run of holds: which shape, which side of the screen it stands on, how bright */
 const QS = [0, 5, 6, 5, 7, 9, 5, 8], QSIDE = [1, 0, 0, 0, -1, 1, 0, 1], QDIM = [1, .5, 1, .5, 1, 1, .5, 1];
-const NQ = QS.length, SLOT = 5;
+const NQ = QS.length, SLOT = 5, PK = [9, 10, 11, 7];
 const QX = new Float32Array(NQ), QY = new Float32Array(NQ), QU = new Float32Array(NQ), QF = new Float32Array(NQ).fill(1), LUS = new Float32Array(NS);
 const nd0 = $('.nd');
 let W = 1, H = 1, dpr = 1, land = true;
-const setU = s => LUS[s] * (land ? .94 : s ? .9 : H < 720 ? .72 : .8);
+/* the same test the styles use, so the script and the layout always agree on which screen is tall */
+const mqTall = matchMedia('(max-aspect-ratio:21/20)');
+const AX0 = new Float32Array(NQ), AX1 = new Float32Array(NQ), QXD = new Float32Array(NQ), INQ = [], FOOTQ = [], PP = [0, 0];
+/* every drawing belongs to its own part of the page and moves with it, so it never lies over text.
+   On a tall screen it stands in a box above its text (.art). On a wide one it keeps to the empty half beside its text. */
+const U0 = new Float32Array(5), X0 = new Float32Array(5), Y0 = new Float32Array(5), ART = [], EXT = [];
+const fitU = (w, h, s) => { const e = EXT[s]; return Math.min(w / (e[1] - e[0]), h / (e[3] - e[2])); };
+const midX = s => (EXT[s][0] + EXT[s][1]) / 2, midY = s => (EXT[s][2] + EXT[s][3]) / 2;
+const setU = s => U0[s];
+const placeL = (q, s, u, sec, bot, vh) => { const e = EXT[s], hh = (e[3] - e[2]) * u / 2; PP[0] = Math.max(AX0[q] - e[0] * u, Math.min(AX1[q] - e[1] * u, QXD[q])); PP[1] = Math.max(sec.top + 20 + hh, Math.min(bot - hh, vh * .5 + 28)) + midY(s) * u; };
+const placeT = (b, s, u) => { PP[0] = b.left + b.width / 2 - midX(s) * u; PP[1] = b.top + b.height / 2 + midY(s) * u; };
 function layout() {
-  W = cv.clientWidth; H = cv.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2); land = W / H > 1.05;
+  W = cv.clientWidth; H = cv.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2); land = !mqTall.matches;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   if (gl) gl.viewport(0, 0, cv.width, cv.height);
+  const vh = innerHeight, g = Math.max(18, .02 * W), bar = $('.set', stage);
   const rw = land ? .44 * W : .92 * W, rh = land ? .74 * H : .4 * H;
   for (let s = 0; s < NS; s++) LUS[s] = Math.min(rw / (2 * HW[s]), rh / (2 * HH[s]));
-  for (let q = 0; q < NQ; q++) {
+  for (let q = 1; q < NQ; q++) {
     const s = QS[q];
-    if (!q) { QX[q] = land ? .69 * W : .5 * W; QY[q] = land ? .485 * H : .38 * H; QU[q] = setU(s); }
-    else if (s === 5) { QX[q] = .5 * W; QY[q] = .5 * H; QU[q] = Math.max(W, H) * .22; }
-    else if (s === 6) { { const b = nd0.getBoundingClientRect(); QX[q] = b.left + b.width / 2; } QY[q] = .5 * H; QU[q] = H / 2; }
-    else { QX[q] = land ? (.5 + QSIDE[q] * .19) * W : .5 * W; QY[q] = land ? .52 * H : .3 * H; QU[q] = LUS[s]; }
+    if (s === 5) { QX[q] = .5 * W; QY[q] = .5 * H; QU[q] = Math.max(W, H) * .22; }
+    else if (s === 6) { const b = nd0.getBoundingClientRect(); QX[q] = b.left + b.width / 2; QY[q] = .5 * H; QU[q] = H / 2; }
   }
-  if (land) { QX[NQ - 1] = .72 * W; QX[NQ - 4] = .275 * W; } else { QY[NQ - 1] = .2 * H; QU[NQ - 1] *= .85; }
-  if (land) QF.fill(1);
+  if (land) {
+    /* the opening: right of the text, between the header and the bar */
+    const top = 72, bot = bar.offsetTop - 12;
+    for (let i = 0; i < 5; i++) { const x0 = caps[i].offsetLeft + caps[i].offsetWidth + 12, u = Math.min(LUS[i] * .94, fitU(W - g - x0, bot - top, i) * .97), e = EXT[i]; U0[i] = u; X0[i] = Math.max(x0 - e[0] * u, Math.min(W - g - e[1] * u, .69 * W)); Y0[i] = (top + bot) / 2 + midY(i) * u; }
+    /* the rest: the empty half beside the text column, cut to size if that half is small */
+    for (let q = 1; q < NQ; q++) { if (!ART[q]) continue;
+      const inn = INQ[q].getBoundingClientRect(), left = QSIDE[q] < 0, ft = FOOTQ[q] ? FOOTQ[q].offsetHeight + 14 : 16;
+      AX0[q] = left ? g : inn.right + g; AX1[q] = left ? inn.left - g : W - g; QXD[q] = (.5 + QSIDE[q] * .19) * W;
+      const fit = k => Math.min(LUS[k], fitU(AX1[q] - AX0[q], vh - 80 - ft, k) * .97);
+      if (q === SLOT) { for (const k of PK) LUS[k] = fit(k); QU[q] = LUS[QS[q]]; } else QU[q] = fit(QS[q]);
+    }
+    QXD[NQ - 1] = .72 * W; QXD[NQ - 4] = .275 * W;
+  } else {
+    const top = bar.offsetTop + bar.offsetHeight + 12;
+    for (let i = 0; i < 5; i++) { const bot = caps[i].offsetTop - 18, h = Math.max(90, bot - top), u = fitU(.9 * W, h, i), e = EXT[i]; U0[i] = u; X0[i] = .5 * W - midX(i) * u; Y0[i] = bot - (h - (e[3] - e[2]) * u) * .4 + e[2] * u; }
+  }
+  QU[0] = setU(QS[0]);
+  QF.fill(1);
 }
 
 let prog = null, bufP = null, bufC = null;
@@ -1014,7 +1067,8 @@ if (gl) {
 const stage = $('#stage'), caps = $$('.cap', stage), segs = $$('.set-t button', stage), setn = $('#setn'), setl = $('#setl');
 const NAMES = segs.map(b => b.textContent.trim()), segP = segs.map(() => '');
 const secs = ['#about', '#experience', '#projects', '#research', '#skills', '#tools', '#contact'].map(s => $(s));
-const fades = [[NQ - 4, $('#rin')], [NQ - 3, $('#bin')], [NQ - 1, $('#cin')]];
+ART[NQ - 4] = $('#rin .art'); ART[NQ - 3] = $('#bin .art'); ART[NQ - 1] = $('#cin .art');
+INQ[NQ - 4] = $('#rin'); INQ[NQ - 3] = $('#bin'); INQ[NQ - 1] = $('#cin'); FOOTQ[NQ - 1] = $('.fine');
 const navA = $$('.top nav a'), NAVQ = ['', '#about', '#experience', '#projects', '#research', '#skills', '#skills', '#contact'];
 const say = $('#say'); let sayW = null, sayN = -1;
 if (say && !reduced.matches) { say.innerHTML = say.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' '); sayW = $$('span', say); }
@@ -1026,7 +1080,17 @@ const fill = (i, v) => { const k = v.toFixed(3); if (segP[i] !== k) { segP[i] = 
 function readScroll() {
   const r = stage.getBoundingClientRect(), vh = innerHeight;
   let t = 0;
-  for (const el of secs) t += smooth(range(el.getBoundingClientRect().top, vh * .92, vh * .36));
+  for (const el of secs) t += smooth(range(el.getBoundingClientRect().top, vh * .92, vh * (land ? .36 : .46)));
+  { const k = stF < 1 ? smooth(stF) : 1; QX[0] = lerp(X0[stFrom], X0[cur], k); QY[0] = r.top + lerp(Y0[stFrom], Y0[cur], k); }
+  for (let q = 1; q < NQ; q++) { const a = ART[q]; if (!a) continue;
+    let sec, bot, b;
+    if (land) { sec = secs[q - 1].getBoundingClientRect(); bot = FOOTQ[q] ? FOOTQ[q].getBoundingClientRect().top - 14 : sec.bottom - 16; }
+    else { b = a.getBoundingClientRect(); if (q === SLOT) { for (const k of PK) LUS[k] = fitU(b.width, b.height, k) * .96; QU[q] = LUS[QS[q]]; } else QU[q] = fitU(b.width, b.height, QS[q]) * .96; }
+    const put = k => { const u = q === SLOT ? LUS[k] : QU[q]; if (land) placeL(q, k, u, sec, bot, vh); else placeT(b, k, u); };
+    put(QS[q]);
+    if (q === SLOT && pkF < 1) { const x = PP[0], y = PP[1], k = smooth(pkF); put(pkFrom); QX[q] = lerp(PP[0], x, k); QY[q] = lerp(PP[1], y, k); }
+    else { QX[q] = PP[0]; QY[q] = PP[1]; }
+  }
   if (reduced.matches) t = Math.round(t);
   tS = t; stageOn = r.top < vh * .5 && r.bottom > vh * .5;
   if (cur !== curI) { curI = cur; segs.forEach((b, i) => b.setAttribute('aria-current', String(i === cur))); setn.textContent = `${cur + 1} of 5`; setl.textContent = ' · ' + NAMES[cur]; }
@@ -1034,8 +1098,6 @@ function readScroll() {
   segs.forEach((b, i) => fill(i, i < cur ? 1 : i > cur ? 0 : auto ? clamp(autoT / DWELL[cur]) : 1));
   const nv = NAVQ[clamp(Math.round(t), 0, NQ - 1)];
   if (nv !== curNav) { curNav = nv; navA.forEach(a => { if (a.getAttribute('href') === nv) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
-  /* on tall screens the shape stands above the text, and steps back as the text climbs over it */
-  if (!land) for (const [q, el] of fades) { const yb = QY[q] + HH[QS[q]] * holdU(q) * .9; QF[q] = lerp(.24, 1, smooth(range(el.getBoundingClientRect().top, yb - vh * .16, yb + vh * .02))); }
   if (sayW) { const b = say.getBoundingClientRect(); if (b.top < vh && b.bottom > 0) { const k = Math.round(range(b.top, vh * .84, vh * .3) * sayW.length); if (k !== sayN) { sayN = k; sayW.forEach((w, i) => w.classList.toggle('lit', i < k)); } } }
 }
 /* moving through the set: the bar, the arrow keys, a sideways swipe */
@@ -1070,11 +1132,13 @@ addEventListener('keydown', e => {
 }
 
 /* ---------- pointer: tilt, push, scatter ---------- */
-let mx = -9999, my = -9999, pAct = 0, pTarget = 0, tx = 0, ty = 0, txs = 0, tys = 0, burst = 0, lastMove = 0;
-addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; pTarget = 1; lastMove = performance.now(); if (fine) { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; } }, { passive: true });
-addEventListener('pointerdown', e => { if (e.target.closest('a,button,.strip')) return; mx = e.clientX; my = e.clientY; pTarget = 1; lastMove = performance.now(); if (!reduced.matches) burst = 1; }, { passive: true });
+let mx = -9999, my = -9999, pAct = 0, pTarget = 0, tx = 0, ty = 0, txs = 0, tys = 0, burst = 0, lastMove = 0, tapX = 0, tapY = 0, tapT = 0;
+addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mx = e.clientX; my = e.clientY; pTarget = 1; lastMove = performance.now(); if (fine) { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; } }, { passive: true });
+addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { tapX = e.clientX; tapY = e.clientY; tapT = performance.now(); return; } if (e.target.closest('a,button,.strip')) return; mx = e.clientX; my = e.clientY; pTarget = 1; lastMove = performance.now(); if (!reduced.matches) burst = 1; }, { passive: true });
 document.addEventListener('pointerleave', () => { pTarget = 0; });
-$('#hint').textContent = fine ? 'Move the pointer through the stack. Click anywhere to scatter it.' : 'Drag a finger through the stack. Tap to scatter it.';
+/* on a touch screen only a tap scatters the grains: a finger that scrolls or swipes never does */
+addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || reduced.matches || e.target.closest('a,button,.strip')) return; if (performance.now() - tapT < 400 && Math.abs(e.clientX - tapX) < 10 && Math.abs(e.clientY - tapY) < 10) burst = 1; }, { passive: true });
+$('#hint').textContent = fine ? 'Move the pointer through the stack. Click anywhere to scatter it.' : 'Tap anywhere to scatter the stack.';
 
 /* ---------- frame ---------- */
 let clock = 0, last = performance.now(), flow = 0, press = 0, pkFrom = 9, pkF = 1;
@@ -1114,15 +1178,22 @@ function frame(now) {
   pAct += (pTarget - pAct) * .1; txs += (tx - txs) * .06; tys += (ty - tys) * .06; burst *= .93; if (burst < .002) burst = 0;
   const t = tS, q0 = Math.min(NQ - 2, Math.floor(t)), q1 = q0 + 1, f = t - q0, fe = smooth(f);
   for (let s = 0; s < NS; s++) { const ay = clock * SPIN[s] + Math.sin(clock * .45) * SWAY[s]; ca[s] = Math.cos(ay); sa[s] = Math.sin(ay); cb[s] = Math.cos(TILT[s]); sb[s] = Math.sin(TILT[s]); }
-  const cx = lerp(QX[q0], QX[q1], fe), cy = lerp(QY[q0], QY[q1], fe), unit = lerp(holdU(q0), holdU(q1), fe), al = lerp(QDIM[q0] * QF[q0], QDIM[q1] * QF[q1], fe);
+  /* a0, a1: does this hold's drawing have a place of its own in the page? On a tall screen a drawing fades out where it stands
+     and the next fades in where it stands. On a wide one the grains still gather and scatter, but a drawing is always in its own
+     place while it can be read, and two drawings that follow each other fade instead of crossing the text between them. */
+  const a0 = !q0 || !!ART[q0], a1 = !!ART[q1], ft = f > 0 && (land ? a0 && a1 : a0 || a1), kq = f < .5 ? q0 : q1;
+  let cx, cy, unit, al;
+  if (ft) { cx = QX[kq]; cy = QY[kq]; unit = holdU(kq); al = QDIM[kq] * smooth(Math.abs(2 * f - 1)); }
+  else { const pe = !land ? fe : a1 ? smooth(clamp(f / .6)) : a0 ? smooth(clamp((f - .4) / .6)) : fe; cx = lerp(QX[q0], QX[q1], pe); cy = lerp(QY[q0], QY[q1], pe); unit = lerp(holdU(q0), holdU(q1), pe); al = lerp(QDIM[q0] * QF[q0], QDIM[q1] * QF[q1], fe); }
+  let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
   const py = reduced.matches ? 0 : txs * .5, pxr = reduced.matches ? 0 : tys * .32, cpy = Math.cos(py), spy = Math.sin(py), cpx = Math.cos(pxr), spx = Math.sin(pxr);
   /* the clearing the pointer opens in the grains */
   const R = Math.max(45, Math.min(W, H) * .08), R2 = R * R, push = reduced.matches ? 0 : pAct, szk = clamp(unit / 300, .62, 1.25) * dpr;
   flow = clock * .22; { const ph = ((flow - .6636) * 6 % 1 + 1) % 1; press = Math.max(0, 1 - Math.min(ph, 1 - ph) * 5); }
   if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
   for (let i = 0; i < N; i++) {
-    const j = i * 3; holdPt(q0, i, o0);
-    if (f > 0) { holdPt(q1, i, o1); blend(o0, o1, f, i); }
+    const j = i * 3;
+    if (ft) holdPt(kq, i, o0); else { holdPt(q0, i, o0); if (f > 0) { holdPt(q1, i, o1); blend(o0, o1, f, i); } }
     let x = o0[0], y = o0[1], z = o0[2];
     if (burst) { const k = burst * (.5 + RS[i]); x += RN[j] * k; y += RN[j + 1] * k; z += RN[j + 2] * k; }
     const x2 = x * cpy + z * spy, z2 = -x * spy + z * cpy, y3 = y * cpx - z2 * spx, z3 = y * spx + z2 * cpx;
@@ -1130,15 +1201,23 @@ function frame(now) {
     let sx = cx + x2 * unit * pers, sy = cy - y3 * unit * pers;
     if (push > .01) { const dx = sx - mx, dy = sy - my, d2 = dx * dx + dy * dy; if (d2 < R2) { const d = Math.sqrt(d2) + .001, k = (1 - d / R); sx += dx / d * k * k * R * .9 * push; sy += dy / d * k * k * R * .9 * push; } }
     const size = SZ[i] * pers * pers * szk, a = clamp(.3 + .7 * (z3 + 1.3) / 2.6) * al;
+    if (sx < bx0) bx0 = sx; if (sx > bx1) bx1 = sx; if (sy < by0) by0 = sy; if (sy > by1) by1 = sy;
     if (gl) { OP[j] = sx / W * 2 - 1; OP[j + 1] = 1 - sy / H * 2; OP[j + 2] = size * 1.9; const q = i * 4; OC[q] = o0[3]; OC[q + 1] = o0[4]; OC[q + 2] = o0[5]; OC[q + 3] = a * .82; }
     else { ctx.fillStyle = `rgba(${o0[3] * 255 | 0},${o0[4] * 255 | 0},${o0[5] * 255 | 0},${a.toFixed(2)})`; const sd = size * 1.1; ctx.fillRect(sx * dpr - sd / 2, sy * dpr - sd / 2, sd, sd); }
   }
+  cv._box = [bx0, by0, bx1, by1, al, QS[kq], ft ? +(!kq || !!ART[kq]) : !f ? +a0 : a1 ? f : a0 ? 1 - f : 0];
   if (gl) {
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.bindBuffer(gl.ARRAY_BUFFER, bufP); gl.bufferData(gl.ARRAY_BUFFER, OP, gl.DYNAMIC_DRAW); const la = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 3, gl.FLOAT, false, 0, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, bufC); gl.bufferData(gl.ARRAY_BUFFER, OC, gl.DYNAMIC_DRAW); const lc = gl.getAttribLocation(prog, 'c'); gl.enableVertexAttribArray(lc); gl.vertexAttribPointer(lc, 4, gl.FLOAT, false, 0, 0);
     gl.drawArrays(gl.POINTS, 0, N);
   }
+}
+/* how far each drawing reaches from its centre, at both ends of its sway */
+for (let s = 0; s < NS; s++) {
+  const e = EXT[s] = [9, -9, 9, -9];
+  for (const yaw of [-SWAY[s], 0, SWAY[s]]) { ca[s] = Math.cos(yaw); sa[s] = Math.sin(yaw); cb[s] = Math.cos(TILT[s]); sb[s] = Math.sin(TILT[s]);
+    for (let i = 0; i < N; i++) { shapePt(s, i, o0); const p = 4 / (4 - Math.min(3.2, o0[2])), x = o0[0] * p, y = o0[1] * p; if (x < e[0]) e[0] = x; if (x > e[1]) e[1] = x; if (y < e[2]) e[2] = y; if (y > e[3]) e[3] = y; } }
 }
 layout(); addEventListener('resize', layout);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
@@ -1167,7 +1246,7 @@ if ('IntersectionObserver' in window) {
 } else { $$('.dg').forEach(d => d.classList.add('live')); $$('.job').forEach(j => j.classList.add('on')); }
 
 /* "what should I build": the answer changes, and the particles take that answer's shape */
-const tabs = $$('.pick [role=tab]'), pans = $$('.panel'), PK = [9, 10, 11, 7];
+const tabs = $$('.pick [role=tab]'), pans = $$('.panel');
 let pk = 0;
 const choose = (n, focus) => {
   if (focus) tabs[n].focus();
