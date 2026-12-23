@@ -65,7 +65,7 @@ main,header{position:relative;z-index:1}
 .hint{font-size:14.5px;font-weight:500;color:var(--pinkc)!important}
 /* the bar that says this is one set of five, where you are in it, and how to leave */
 .set{display:none}
-.js .set{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(10px,2.6vh,26px);z-index:3;display:flex;align-items:flex-end;gap:clamp(14px,2vw,30px)}
+.js .set{position:absolute;left:var(--gut);right:var(--gut);bottom:calc(clamp(10px,2.6vh,26px) + 40px);z-index:3;display:flex;align-items:flex-end;gap:clamp(14px,2vw,30px)}
 .set-n{font:600 14px/1.2 var(--f);color:var(--mute);white-space:nowrap;padding-bottom:10px}
 .set-n b{color:var(--ink);font-weight:700;margin-left:8px}
 .set-n em{display:none;font-style:normal;color:var(--ink)}
@@ -79,7 +79,19 @@ main,header{position:relative;z-index:1}
 .set-x button:hover,.set-s:hover{background:#fff1ea1f}
 .set svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .set-s{order:9;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font:600 14.5px var(--f);text-decoration:none;white-space:nowrap}
+/* a dividing line across the foot of the opening, with "Scroll" set into it, says the page goes on below */
+.cue{display:none}
+.js .cue{position:absolute;left:var(--gut);right:var(--gut);bottom:0;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding-bottom:14px;font:600 14px/1.2 var(--f);text-decoration:none;color:var(--mute);transition:opacity .35s ease,transform .6s var(--spring)}
+.cue::before,.cue::after{content:"";height:1.5px;background:var(--line)}
+.cue span{display:grid;grid-auto-flow:column;align-items:center;gap:7px}
+.cue svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:cue-dip 2.1s ease-in-out infinite}
+.cue:hover{color:var(--ink)}
+.js .cue.gone{opacity:0;pointer-events:none;transform:translateY(10px)}
+@keyframes cue-dip{0%,50%,100%{transform:none}72%{transform:translateY(4px)}}
+@media (prefers-reduced-motion: reduce){.cue,.cue svg{animation:none!important;transition:none!important}}
 @media (max-height:520px) and (min-aspect-ratio:21/20){
+ .js .cue{display:none}
+ .js .set{bottom:clamp(10px,2.6vh,26px)}
  .cap .who,.cap .hint{display:none}
  .cap h1,.cap h2{font-size:clamp(24px,3.7vw,48px)}
  .cap p{font-size:15.5px;line-height:1.4}
@@ -98,7 +110,8 @@ main,header{position:relative;z-index:1}
  #sprev,#snext{display:none}
 }
 @media (max-aspect-ratio:21/20){
- .js .cap{left:18px;right:18px;width:auto;top:auto;bottom:26px;translate:none;gap:8px}
+ .js .cap{left:18px;right:18px;width:auto;top:auto;bottom:54px;translate:none;gap:8px}
+ .js .cue{left:18px;right:18px}
  .cap h1,.cap h2{font-size:clamp(28px,8.4vw,44px)}
  .cap p{font-size:16px;line-height:1.4}
  .cap .who{font-size:15px}
@@ -325,6 +338,7 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
    <div class="set-t"><button type="button" aria-current="true"><span>The stack</span><i></i></button><button type="button"><span>Agents</span><i></i></button><button type="button"><span>Workflows</span><i></i></button><button type="button"><span>Retrieval</span><i></i></button><button type="button"><span>Models</span><i></i></button></div>
    <div class="set-x"><button type="button" id="sprev" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="snext" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="splay" aria-label="Pause the scenes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div>
   </div>
+  <a class="cue" href="#about" tabindex="-1" aria-hidden="true"><span>Scroll<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
  </div>
 </section>
 
@@ -1093,6 +1107,7 @@ if (gl) {
 }
 
 /* ---------- scroll: which hold, and how far into the next ---------- */
+const cue = $('.cue'); let cueGone = false;
 const stage = $('#stage'), caps = $$('.cap', stage), segs = $$('.set-t button', stage), setn = $('#setn'), setl = $('#setl');
 const NAMES = segs.map(b => b.textContent.trim()), segP = segs.map(() => '');
 const secs = ['#about', '#experience', '#projects', '#research', '#skills', '#tools', '#contact'].map(s => $(s));
@@ -1122,6 +1137,7 @@ function readScroll() {
   }
   if (reduced.matches) t = Math.round(t);
   tS = t; stageOn = r.top < vh * .5 && r.bottom > vh * .5;
+  { const g = scrollY > 40; if (g !== cueGone) { cueGone = g; cue.classList.toggle('gone', g); } }
   if (cur !== curI) { curI = cur; segs.forEach((b, i) => b.setAttribute('aria-current', String(i === cur))); setn.textContent = `${cur + 1} of 5`; setl.textContent = ' · ' + NAMES[cur]; }
   /* a segment is full once its scene has been shown; the current one fills while the timer runs */
   segs.forEach((b, i) => fill(i, i < cur ? 1 : i > cur ? 0 : auto ? clamp(autoT / DWELL[cur]) : 1));
@@ -1295,6 +1311,8 @@ tabs.forEach((b, i) => {
 /* links to one project bring its card to the middle of the strip */
 $$('a[href^="#p-"]').forEach(a => a.addEventListener('click', e => { const c = $(a.getAttribute('href')); if (!c) return; e.preventDefault(); c.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center', inline: 'center' }); }));
 
+/* the cue at the foot of the opening goes where the bar's own link goes */
+cue.addEventListener('click', e => { e.preventDefault(); $('.set-s', stage).click(); });
 const ok = $('#ok');
 $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText('pratyushs570@gmail.com'); ok.textContent = 'Copied.'; } catch { ok.textContent = 'Copy failed. The address is pratyushs570@gmail.com'; }
