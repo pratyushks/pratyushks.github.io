@@ -673,7 +673,7 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
  <div class="wrap cw"><div class="in" id="cin">
   <div class="art" aria-hidden="true"></div>
   <h2 id="ch">Got a process to automate or data to model?</h2>
-  <p class="pile">That's the stack from the top of the page, sorted by colour. Send me yours.</p>
+  <p class="pile">Write to me about it. I'll reply with how I would build it.</p>
   <a class="mail" href="mailto:pratyushs570@gmail.com">pratyushs570@gmail.com</a>
   <div class="row"><button class="btn p" id="copy" type="button">Copy email</button><a class="btn" href="https://www.linkedin.com/in/pratyush-kumarsingh/">LinkedIn ↗</a><a class="btn" href="https://github.com/pratyushks">GitHub ↗</a><span class="ok" id="ok" role="status"></span></div>
  </div></div>
@@ -929,18 +929,37 @@ make((i, q) => {
   { const x0 = -1.1 + 29.5 * 2.2 / 47, x1 = -1.1 + 36.5 * 2.2 / 47; L.push(poly([[x0, -.2, 0], [x0, -.15, 0], [x1, -.15, 0], [x1, -.2, 0]], AMBER, 2)); }
   draw(L);
 })();
-/* 8 · the same paperwork, sorted: five squared stacks, one colour each */
+/* 8 · the closing picture: a laptop on a desk. The visitor's process and data fly in as two cards, and a new message stands first in the inbox */
 (() => {
-  const cols = [CREAM, PINK, TEAL, AMBER, HOT], hs = [14, 11, 8, 6, 4], tot = 43, w = .44, d = .32;
-  make((i, q) => {
-    if (q < .86) {
-      const pos = q / .86 * tot; let k = 0, base = 0; while (k < 4 && base + hs[k] <= pos) base += hs[k++];
-      const l = Math.min(hs[k] - 1, Math.floor(pos - base)), v = pos - base - l, [x, z] = rectPt(w, d, clamp(v));
-      return { a: [(k - 2) * .56 + x, -.74 + l * .062, z], c: dim(cols[k], l === hs[k] - 1 ? 1 : .5 + .4 * (l / hs[k])) };
-    }
-    const k = Math.min(4, Math.floor((q - .86) / .028)), u = (q - .86) / .028 - k, n = Math.min(3, Math.floor(u * 4)), len = [.32, .24, .3, .16][n];
-    return { a: [(k - 2) * .56 - .16 + (u * 4 - n) * len, -.74 + (hs[k] - 1) * .062, -.09 + n * .06], c: dim(cols[k], .75) };
-  });
+  const y0 = -.74, L = [], lx = .5, lz = .3;
+  /* the desk */
+  L.push(box([0, y0 - .06, lz], 2.9, .06, 1.15, dim(CREAM, .5), 0, 1));
+  /* the laptop: its base with keys and a pad, and the screen leaning back */
+  L.push(box([lx, y0, lz], 1.5, .05, .9, CREAM, 0, 1.3));
+  const Pk = (x, z) => [lx + x, y0 + .052, lz + z];
+  L.push(rectP(Pk, -.64, -.36, .64, .06, dim(CREAM, .6)), [-.255, -.15, -.045].map(z => seg(Pk(-.64, z), Pk(.64, z), dim(CREAM, .3), .8)), rectP(Pk, -.2, .15, .2, .37, dim(CREAM, .6)));
+  const Ps = frameAt([lx, y0 + .05, lz - .45], 0, -.2);
+  L.push(rectP(Ps, -.75, 0, .75, 1, CREAM, 1.5), rectP(Ps, -.7, .05, .7, .95, dim(CREAM, .4)));
+  /* the inbox on it: a bar, then the list, the new message first and lit */
+  L.push(seg(Ps(-.7, .83), Ps(.7, .83), dim(CREAM, .5)), [-.63, -.57, -.51].map(x => seg(Ps(x, .89), Ps(x + .012, .89), dim(CREAM, .8), 6)), seg(Ps(-.36, .89), Ps(-.1, .89), PINK, 2.2), seg(Ps(-.36, .877), Ps(-.1, .877), PINK, 2.2));
+  L.push(rectP(Ps, -.65, .62, .65, .79, HOT, 1.8), arcP(Ps, -.56, .705, .032, 0, 6.2832, AMBER, 2.6), seg(Ps(-.47, .735), Ps(-.12, .735), CREAM, 2.2), seg(Ps(-.47, .675), Ps(.42, .675), dim(CREAM, .7), 1.4));
+  [.5, .34, .18].forEach((y, r) => L.push(seg(Ps(-.65, y - .08), Ps(.65, y - .08), dim(CREAM, .2), .7), arcP(Ps, -.56, y, .022, 0, 6.2832, dim(CREAM, .4), 1.6), seg(Ps(-.47, y + .03), Ps([-.16, -.24, -.08][r], y + .03), dim(CREAM, .62), 1.4), seg(Ps(-.47, y - .03), Ps([.3, .44, .12][r], y - .03), dim(CREAM, .34))));
+  /* one new: a badge on the corner of the screen */
+  const Pb = (x, y) => Ps(.75 + x, 1 + y, .012);
+  L.push(tagged([arcP(Pb, 0, 0, .11, 0, 6.2832, HOT, 1.9), seg(Pb(.005, -.055), Pb(.005, .055), CREAM, 3), seg(Pb(-.03, .03), Pb(.005, .055), CREAM, 3)], 3));
+  /* what the visitor sends: a process as three linked steps, and data as a small table */
+  const card = (p, yaw, c, t, inner) => { const P = frameAt(p, yaw, -.14); return tagged([rectP(P, -.24, -.17, .24, .17, c, 1.7), inner(P)].flat(Infinity), t); };
+  const A = [-1.0, .0, .5], B = [-.72, .52, -.05];
+  L.push(card(A, .5, AMBER, 1, P => [[-.14, 0, .14].map(x => rectP(P, x - .045, -.045, x + .045, .045, CREAM, 1.9)), seg(P(-.095, 0), P(-.045, 0), dim(CREAM, .8), 1.6), seg(P(.045, 0), P(.095, 0), dim(CREAM, .8), 1.6)]));
+  L.push(card(B, .3, TEAL, 2, P => [seg(P(-.24, .07), P(.24, .07), TEAL, 1.4), seg(P(-.24, -.04), P(.24, -.04), dim(CREAM, .5)), [-.08, .08].map(x => seg(P(x, -.17), P(x, .17), dim(CREAM, .5)))]));
+  const trail = (a, b, c, lift) => { const pts = []; for (let k = 0; k <= 8; k++) { const u = k / 8, p = L3(a, b, u); p[1] += Math.sin(u * 3.1416) * lift; pts.push(p); } const o = []; for (let k = 0; k < 8; k++) o.push(seg(L3(pts[k], pts[k + 1], .15), L3(pts[k], pts[k + 1], .7), dim(c, .6), 1.5), flowS(pts[k], pts[k + 1], c, 1.5, .002)); return o; };
+  L.push(trail([A[0] + .26, A[1] + .02, A[2] - .12], Ps(-.65, .68), AMBER, .1), trail([B[0] + .25, B[1] - .04, B[2] - .06], Ps(-.65, .75), TEAL, .09));
+  /* a notebook on the desk with the first sketch of it, and a pen */
+  const Fn = frameAt([-.8, y0 + .004, .6], .22), Pn = (x, z) => Fn(x, 0, z);
+  L.push(rectP(Pn, -.27, -.2, .27, .2, CREAM, 1.3), [0, 1, 2, 3, 4, 5].map(k => seg(Pn(-.235, -.15 + k * .06), Pn(-.215, -.15 + k * .06), dim(CREAM, .8), 5)));
+  L.push([-.08, .05, .18].map(x => rectP(Pn, x - .035, -.09, x + .035, -.02, dim(AMBER, .9), 1.6)), seg(Pn(-.045, -.055), Pn(.015, -.055), dim(CREAM, .6)), seg(Pn(.085, -.055), Pn(.145, -.055), dim(CREAM, .6)), seg(Pn(-.13, .06), Pn(.2, .06), dim(CREAM, .5)), seg(Pn(-.13, .12), Pn(.08, .12), dim(CREAM, .5)));
+  L.push(seg(Pn(.34, .2), Pn(.47, -.16), PINK, 2), seg(Pn(.37, .21), Pn(.5, -.15), PINK, 2), poly([Pn(.34, .2), Pn(.335, .26), Pn(.37, .21)], CREAM, 2));
+  draw(L, -.4);
 })();
 /* 9 · the picker's first answer: an agent node on a workflow canvas, its tools hanging off it, a person before anything is sent */
 (() => {
@@ -1009,8 +1028,8 @@ make((i, q) => {
 
 /* per shape: how it stands and turns, and the room it needs */
 const NS = 12;
-const TILT = [.36, .34, .38, .34, .34, 0, 0, .14, .3, .26, .3, .26], SPIN = [0, 0, 0, 0, 0, .03, 0, 0, 0, 0, 0, 0], SWAY = [.2, .15, .12, .14, .13, 0, 0, .22, .34, .13, .13, .14];
-const HW = [1.16, 1.34, 1.42, 1.22, 1.3, 1, 1, 1.34, 1.42, 1.38, 1.3, 1.16], HH = [1.04, .98, .84, 1.0, .96, 1, 1, 1.02, .86, .76, .84, 1.0];
+const TILT = [.36, .34, .38, .34, .34, 0, 0, .14, .22, .26, .3, .26], SPIN = [0, 0, 0, 0, 0, .03, 0, 0, 0, 0, 0, 0], SWAY = [.2, .15, .12, .14, .13, 0, 0, .22, .12, .13, .13, .14];
+const HW = [1.16, 1.34, 1.42, 1.22, 1.3, 1, 1, 1.34, 1.62, 1.38, 1.3, 1.16], HH = [1.04, .98, .84, 1.0, .96, 1, 1, 1.02, .9, .76, .84, 1.0];
 /* the page as a run of holds: which shape, which side of the screen it stands on, how bright */
 const QS = [0, 5, 6, 5, 7, 9, 5, 8], QSIDE = [1, 0, 0, 0, -1, 1, 0, 1], QDIM = [1, .5, 1, .5, 1, 1, .5, 1];
 const NQ = QS.length, SLOT = 5, PK = [9, 10, 11, 7];
@@ -1156,7 +1175,7 @@ const K = .6, o0 = new Float32Array(6), o1 = new Float32Array(6), o2 = new Float
 const shapePt = (s, i, o) => {
   const A = SA[s], B = SB[s], C = SC[s], j = i * 3; let x = A[j], y = A[j + 1], z = A[j + 2];
   if (B[j] !== x || B[j + 1] !== y) { const G = GP[s]; let u = (G && G[i] >= 0 ? G[i] : PH[i]) + flow; u -= Math.floor(u); x += (B[j] - x) * u; y += (B[j + 1] - y) * u; z += (B[j + 2] - z) * u; }
-  const T = TG[s]; if (T && T[i]) { if (s === 1) y += .03 * Math.sin(clock * 1.6); else if (s === 2) { if (T[i] === 1) y -= .17 * press; else y += .03 * Math.sin(clock * 2.1); } else if (s === 4) y += .024 * Math.sin(clock * 1.5 + T[i] * 1.4); }
+  const T = TG[s]; if (T && T[i]) { if (s === 1) y += .03 * Math.sin(clock * 1.6); else if (s === 2) { if (T[i] === 1) y -= .17 * press; else y += .03 * Math.sin(clock * 2.1); } else if (s === 4) y += .024 * Math.sin(clock * 1.5 + T[i] * 1.4); else if (s === 8) { if (T[i] === 3) y += .02 * Math.sin(clock * 2.4); else y += .03 * Math.sin(clock * 1.5 + T[i] * 1.7); } }
   if (s === 0) { const h = clamp((y + .95) / 1.2); x += Math.sin(clock * .8) * .04 * h * h; if (BOB[i]) y += Math.sin(clock * 1.3 + BOB[i]) * .03; }
   else if (s === 7 && y < -.2) y = -.62 + (y + .62) * (.7 + .3 * Math.sin(x * 5 - clock * 2.6));
   const x1 = x * ca[s] + z * sa[s], z1 = -x * sa[s] + z * ca[s];
