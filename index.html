@@ -58,7 +58,7 @@ main,header{position:relative;z-index:1}
 .cap{display:grid;gap:16px;align-content:start;padding:90px var(--gut) 40px}
 .js .cap{position:absolute;top:47%;translate:0 -50%;left:var(--gut);width:min(42vw,560px);padding:0;opacity:0;transform:translate3d(0,18px,0);transition:opacity .35s ease,transform .7s var(--spring)}
 .js .cap.on{opacity:1;transform:none}
-.cap h1,.cap h2{font-size:clamp(36px,5.2vw,84px)}
+.cap h1,.cap h2{font-size:calc(clamp(36px,5.2vw,84px)*var(--hk,1))}
 .cap p{font-size:19px;color:var(--mute);max-width:26em}
 .cap .who{font-weight:600;color:var(--ink);font-size:17px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
@@ -89,7 +89,8 @@ main,header{position:relative;z-index:1}
 .js .cue.gone{opacity:0;pointer-events:none;transform:translateY(10px)}
 @keyframes cue-dip{0%,50%,100%{transform:none}72%{transform:translateY(4px)}}
 @media (prefers-reduced-motion: reduce){.cue,.cue svg{animation:none!important;transition:none!important}}
-/* a short, wide window: until the first caption fits between the header and the bar, it gives up its hint line (1), then its name line (2), then the cue under the bar, and sits midway (3) */
+/* a short, wide window: the script first shrinks all five headings (--hk) until scenes two to five fit between the header and the bar;
+   then, until the first caption fits too, it gives up its hint line (1), then its name line (2), then the cue under the bar, and sits midway (3) */
 .stage[data-fit="1"] .cap .hint,.stage[data-fit="2"] .cap .hint,.stage[data-fit="3"] .cap .hint,.stage[data-fit="2"] .cap .who,.stage[data-fit="3"] .cap .who{display:none}
 .js .stage[data-fit="3"] .cue{display:none}
 .js .stage[data-fit="3"] .set{bottom:clamp(10px,2.6vh,26px)}
@@ -1079,11 +1080,15 @@ function layout() {
     if (s === 5) { QX[q] = .5 * W; QY[q] = .5 * H; QU[q] = Math.max(W, H) * .22; }
     else if (s === 6) { const b = nd0.getBoundingClientRect(); QX[q] = b.left + b.width / 2; QY[q] = .5 * H; QU[q] = H / 2; }
   }
-  stage.dataset.fit = 0;
+  stage.dataset.fit = 0; stage.style.removeProperty('--hk');
   if (land) {
-    /* a short window: the first caption is centred, so if it would reach under the header or into the bar it gives up a line at a time until it fits */
-    { const c0 = caps[0], fits = () => { const m = c0.offsetTop, h = c0.offsetHeight / 2; return m - h >= 74 && m + h <= bar.offsetTop - 12; };
-      let k = 0; while (k < 3 && !fits()) stage.dataset.fit = ++k; }
+    /* a short window: the captions are centred, so one that is too tall would reach under the header or into the bar.
+       Scenes two to five have no line to give up, so all the headings shrink a step at a time until those four fit.
+       Then the first caption gives up its hint line, its name line and at last the cue, until it fits too. */
+    { const fits = c => { const m = c.offsetTop, h = c.offsetHeight / 2; return m - h >= 74 && m + h <= bar.offsetTop - 12; }, rest = () => caps.slice(1).every(fits);
+      let hk = 1; while (hk > .62 && !rest()) { hk -= .04; stage.style.setProperty('--hk', hk.toFixed(2)); }
+      let k = 0; while (k < 3 && !fits(caps[0])) stage.dataset.fit = ++k;
+      if (k < 3 && !rest()) stage.dataset.fit = 3; }
     /* the opening: right of the text, between the header and the bar */
     const top = 72, bot = bar.offsetTop - 12;
     for (let i = 0; i < 5; i++) { const x0 = caps[i].offsetLeft + caps[i].offsetWidth + 12, u = Math.min(LUS[i] * .94, fitU(W - g - x0, bot - top, i) * .97), e = EXT[i]; U0[i] = u; X0[i] = Math.max(x0 - e[0] * u, Math.min(W - g - e[1] * u, .69 * W)); Y0[i] = (top + bot) / 2 + midY(i) * u; }
