@@ -238,7 +238,11 @@ main,header{position:relative;z-index:1}
 .res i{grid-column:1/-1;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--teal) calc(var(--v)*100%),#fff1ea24 0)}
 
 .build h2{font-size:clamp(34px,4.6vw,72px)}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+/* the four options always stand two and two in equal cells, or one per row where the column is narrow: never a ragged wrap */
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px;width:100%}
+.pick .btn{justify-content:center;text-align:center;line-height:1.2;padding:8px 14px}
+@media (min-aspect-ratio:21/20){.pick .btn{font-size:clamp(14px,1.17vw,16px)}}
+@media (min-aspect-ratio:21/20) and (max-width:930px){.pick{grid-template-columns:1fr}}
 .pick .btn[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .panels{display:grid;width:100%}
 .panel{grid-area:1/1;display:grid;gap:12px;align-content:start;justify-items:start}
@@ -249,6 +253,10 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
 .panel p b{color:var(--ink);font-weight:600}
 .proof{display:flex;flex-wrap:wrap;gap:2px 20px;list-style:none;padding:0;margin:0}
 .proof a{font-weight:700;color:var(--pinkc);min-height:44px;display:inline-flex;align-items:center}
+/* links that do not fit on one row become a list, one per line */
+.proof.col{flex-direction:column;flex-wrap:nowrap;gap:0}
+.proof.col a{min-height:38px}
+@media (pointer:coarse){.proof.col a{min-height:44px}}
 
 .tools{padding:clamp(56px,8vw,120px) 0 clamp(60px,8vw,130px)}
 .tools h2{margin-bottom:clamp(22px,3.2vw,48px)}
@@ -280,6 +288,7 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
  .contact{padding:84px 0 0}
  .contact .cw{align-items:start;padding-bottom:26px}
  .side .in,.contact .in{width:auto}
+ @media (max-width:640px){.pick{grid-template-columns:1fr}}
  .js .art{display:block;justify-self:stretch;width:100%;height:min(70vw,44svh)}
  .js #bin .art{height:min(64vw,42svh)}
  .js #cin .art{height:min(54vw,36svh);margin-bottom:20px}
@@ -1247,6 +1256,9 @@ if ('IntersectionObserver' in window) {
 
 /* "what should I build": the answer changes, and the particles take that answer's shape */
 const tabs = $$('.pick [role=tab]'), pans = $$('.panel');
+/* an answer's links stay on one row when they fit there, and stand one per line when they do not */
+const proofs = $$('.proof'), fitProofs = () => proofs.forEach(u => { u.classList.remove('col'); const li = u.children; if (li.length > 1 && li[li.length - 1].offsetTop > li[0].offsetTop + 4) u.classList.add('col'); });
+fitProofs(); addEventListener('resize', fitProofs); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitProofs);
 let pk = 0;
 const choose = (n, focus) => {
   if (focus) tabs[n].focus();
