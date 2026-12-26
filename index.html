@@ -188,6 +188,8 @@ main,header{position:relative;z-index:1}
 .big{font-size:var(--hd)}
 .sub{color:var(--mute);font-size:19px;margin-top:14px;max-width:32em}
 #experience .sub{text-wrap:balance}
+.by-hand,.touchy .by-wheel{display:none}
+.touchy .by-hand{display:inline}
 .who2{font-weight:600;font-size:17px;color:var(--pinkc)}
 
 .about h2{font-size:var(--hd);max-width:15em;text-wrap:balance}
@@ -228,12 +230,12 @@ main,header{position:relative;z-index:1}
 .dg{flex:1 1 clamp(200px,calc(100svh - 482px),min(calc(var(--pcw)*2/3),40svh));min-height:0;background:var(--bg2);display:flex;padding:14px 18px;user-select:none;-webkit-user-select:none}
 .dg svg{width:100%;height:100%;display:block}
 .cb{flex:none;padding:20px 24px 22px;display:flex;flex-direction:column;gap:8px;cursor:auto}
-/* under the strip: back, forward, and which of the twelve stands in the middle */
+/* under the strip: back, forward, and which card stands in the middle */
 /* the reel: while the strip is pinned under the header, scrolling the page moves it sideways, so every card passes through the
    middle before the page goes on. The script switches it on (class on) only where a whole card and the row under it fit the
    screen and motion is welcome; everywhere else the strip is the plain sideways strip */
 .reel{--rh:calc(100svh - 74px);--rp:clamp(0px,calc((var(--rh) - 600px)/3),60px)}
-.reel.on{height:calc(var(--rh) + var(--rs)*11);margin-top:40px}
+.reel.on{height:calc(var(--rh) + var(--rs)*var(--rn,9));margin-top:40px}
 .reel.on .rpin{position:sticky;top:74px;height:var(--rh);display:flex;flex-direction:column;justify-content:center}
 .reel.on .strip{flex:none;overflow-x:hidden;scroll-snap-type:none;touch-action:pan-y;padding:22px 0 18px}
 .pnav{display:flex;align-items:center;gap:16px;width:min(var(--pcw),100% - 2*var(--gut));margin:0 auto}
@@ -530,7 +532,7 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
 
 <section class="work" id="projects" aria-labelledby="wh">
  <div class="wrap whead">
-  <h2 class="big" id="wh">Things I've built</h2><p class="sub">Keep scrolling to go through all twelve projects, or drag them and use the arrows.</p>
+  <h2 class="big" id="wh">Things I've built</h2><p class="sub"><span class="by-wheel">Keep scrolling to go through all ten projects, or drag them and use the arrows.</span><span class="by-hand">Swipe sideways through all ten projects, or use the arrows.</span></p>
  </div>
  <div class="reel" id="reel"><div class="rpin">
  <div class="strip" id="strip" tabindex="0" role="region" aria-label="Projects, scroll sideways">
@@ -620,7 +622,7 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
    <path class="ar" d="M92 202H84"/><path class="ar" d="M210 202H252"/>
    <rect x="14" y="186" width="66" height="32" rx="16" fill="var(--tealband)"/><text x="47" y="207" text-anchor="middle" class="w" font-size="14" font-weight="600">answer</text>
    <rect x="256" y="186" width="90" height="32" rx="16" fill="var(--claret)"/><text x="301" y="207" text-anchor="middle" class="oc" font-size="14" font-weight="600">IT team</text>
-  </svg></div><div class="cb"><p class="tags">Multi-agent · RAG · Slack</p><h3>IT helpdesk assistant</h3><p>A router sends each IT question asked in chat to a specialist agent for tickets, documentation, devices or the web, which answers from a synced knowledge base or a live search. A checker model lets an answer through only when it is confident, and the IT team still sees every question.</p><div class="links"><span>Private work</span><div class="stk"><button type="button" class="stk-b" aria-expanded="false" aria-controls="st-helpdesk">Tech stack</button><div class="stk-p" id="st-helpdesk" role="group" aria-label="Tech stack for IT helpdesk assistant"><p class="stk-h">Built with</p><ul><li style="--i:0">Multi-agent routing</li><li style="--i:1">RAG</li><li style="--i:2">Slack bot</li><li style="--i:3">Jira API</li><li style="--i:4">Confluence API</li><li style="--i:5">Web search</li><li style="--i:6">OAuth 2.0</li><li style="--i:7">Kubernetes</li></ul></div></div></div></div></article>
+  </svg></div><div class="cb"><p class="tags">Multi-agent · RAG · Slack</p><h3>IT helpdesk assistant</h3><p>This IT helpdesk bot was already running, but it was slow and unreliable, and people had stopped using it. I fixed it, and they ask it again. A router sends each question to a specialist agent for tickets, documentation, devices or the web, and a checker lets only confident answers through.</p><div class="links"><span>Private work</span><div class="stk"><button type="button" class="stk-b" aria-expanded="false" aria-controls="st-helpdesk">Tech stack</button><div class="stk-p" id="st-helpdesk" role="group" aria-label="Tech stack for IT helpdesk assistant"><p class="stk-h">Built with</p><ul><li style="--i:0">Multi-agent routing</li><li style="--i:1">RAG</li><li style="--i:2">Slack bot</li><li style="--i:3">Jira API</li><li style="--i:4">Confluence API</li><li style="--i:5">Web search</li><li style="--i:6">OAuth 2.0</li><li style="--i:7">Kubernetes</li></ul></div></div></div></div></article>
   <article class="pc" id="p-lecture"><div class="dg"><svg viewBox="0 0 360 240" role="img" aria-labelledby="pl-t">
       <title id="pl-t">A PDF goes to agents on Groq that read it and write slides and a script. The outputs are slides, a voiceover and a talking avatar, which become a lesson video.</title>
       <path class="box shd" d="M14 62h52l18 18v76H14z" stroke-linejoin="round"/>
@@ -668,43 +670,6 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
    <rect x="120" y="196" width="226" height="30" rx="6" fill="var(--screen)"/><text x="132" y="216" font-size="14" font-weight="600" fill="#ffe3dc">Monthly report</text>
    <rect x="250" y="209" width="84" height="4" rx="2" fill="#ffffff40"/><rect class="vbar" x="250" y="209" width="84" height="4" rx="2" fill="#ff86a6"/>
   </svg></div><div class="cb"><p class="tags">FastAPI · Next.js · Data engineering</p><h3>Market intelligence platform</h3><p class="met"><b>Up to 11</b> public data sources</p><p>A pipeline collects, validates and standardises prices, trade, weather and news for agricultural commodities. On top sit supply and demand balance sheets, risk monitoring and automated monthly reports.</p><div class="links"><span>Built at Neoscript · private code</span><div class="stk"><button type="button" class="stk-b" aria-expanded="false" aria-controls="st-market">Tech stack</button><div class="stk-p" id="st-market" role="group" aria-label="Tech stack for Market intelligence platform"><p class="stk-h">Built with</p><ul><li style="--i:0">Python</li><li style="--i:1">FastAPI</li><li style="--i:2">Next.js</li><li style="--i:3">Data pipelines</li><li style="--i:4">Feature engineering</li><li style="--i:5">Statistical analysis</li><li style="--i:6">Rule-based NLP</li><li style="--i:7">Automated reports</li></ul></div></div></div></div></article>
-  <article class="pc" id="p-onboard"><div class="dg"><svg viewBox="0 0 360 240" role="img" aria-labelledby="ob-t"><title id="ob-t">An offer letter goes to an LLM that pulls out the new hire's details. Each value is matched to the HR system's own lists, and a browser script fills in the form.</title>
-   <path class="box shd" d="M14 40h40l18 18v82H14z" stroke-linejoin="round"/>
-   <rect x="20" y="55" width="46" height="18" rx="3" fill="var(--claret)"/><text x="43" y="68.5" text-anchor="middle" class="oc" font-size="11" font-weight="800">OFFER</text>
-   <g fill="var(--line)"><rect x="20" y="84" width="44" height="5" rx="2.5"/><rect x="20" y="96" width="34" height="5" rx="2.5"/><rect x="20" y="108" width="44" height="5" rx="2.5"/><rect x="20" y="120" width="28" height="5" rx="2.5"/></g>
-   <path class="ar flow" d="M74 90H92"/>
-   <rect class="shd" x="96" y="24" width="112" height="132" rx="12" fill="var(--tealband)"/>
-   <text x="108" y="50" class="t w">LLM</text>
-   <g fill="var(--paper)"><rect x="101" y="62" width="102" height="24" rx="5"/><rect x="101" y="91" width="102" height="24" rx="5"/><rect x="101" y="120" width="102" height="24" rx="5"/></g>
-   <g font-size="14" style="fill:var(--ink)"><text x="108" y="79">name</text><text x="108" y="108">business unit</text><text x="108" y="137">worker type</text></g>
-   <path class="ar flow" d="M208 90H226"/>
-   <rect class="box shd" x="230" y="24" width="116" height="132" rx="8"/>
-   <path d="M230 46h116" stroke="var(--ink)" stroke-width="2"/>
-   <g fill="var(--line)"><circle cx="242" cy="35" r="3.5"/><circle cx="253" cy="35" r="3.5"/><circle cx="264" cy="35" r="3.5"/></g>
-   <g fill="none" stroke="var(--line)" stroke-width="1.5"><rect x="240" y="58" width="74" height="22" rx="4"/><rect x="240" y="88" width="74" height="22" rx="4"/><rect x="240" y="118" width="74" height="22" rx="4"/></g>
-   <g fill="var(--line)"><rect x="247" y="67" width="40" height="5" rx="2.5"/><rect x="247" y="97" width="52" height="5" rx="2.5"/><rect x="247" y="127" width="34" height="5" rx="2.5"/></g>
-   <g fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M322 69l4 4 8-9"/><path d="M322 99l4 4 8-9"/><path class="pulse" d="M322 129l4 4 8-9"/></g>
-   <text x="230" y="178" class="s" font-size="14">browser script</text>
-   <rect x="14" y="196" width="332" height="30" rx="6" fill="var(--screen)"/><text x="26" y="216" font-size="14" font-weight="600" fill="#ffe3dc">Every value matched to the HR system's lists</text>
-  </svg></div><div class="cb"><p class="tags">n8n · LLM · Playwright</p><h3>Onboarding automation</h3><p>Offer letters arrive by email. An LLM pulls out the new hire's details and matches each one to the HR system's own option lists, and then a Playwright browser script enters them, so nobody retypes a letter into a form.</p><div class="links"><span>Private work</span><div class="stk"><button type="button" class="stk-b" aria-expanded="false" aria-controls="st-onboard">Tech stack</button><div class="stk-p" id="st-onboard" role="group" aria-label="Tech stack for Onboarding automation"><p class="stk-h">Built with</p><ul><li style="--i:0">n8n</li><li style="--i:1">LLM extraction</li><li style="--i:2">Playwright</li><li style="--i:3">Chromium</li><li style="--i:4">JavaScript</li><li style="--i:5">Email trigger</li></ul></div></div></div></div></article>
-  <article class="pc" id="p-security"><div class="dg"><svg viewBox="0 0 360 240" role="img" aria-labelledby="sc-t"><title id="sc-t">Every Monday, one week of security findings is split into chunks and uploaded to that week's group on the IT platform. An alert goes out if next week's group is not set up.</title>
-   <rect class="box" x="14" y="14" width="112" height="30" rx="15"/><text x="70" y="34" text-anchor="middle" class="s" font-size="14" style="fill:var(--ink)">every Monday</text>
-   <rect class="box shd" x="14" y="62" width="92" height="92" rx="8"/>
-   <text x="24" y="86" class="t" font-size="15">Findings</text>
-   <g fill="var(--line)"><rect x="24" y="98" width="62" height="5" rx="2.5"/><rect x="24" y="110" width="48" height="5" rx="2.5"/><rect x="24" y="122" width="62" height="5" rx="2.5"/><rect x="24" y="134" width="40" height="5" rx="2.5"/></g>
-   <text x="14" y="176" class="s" font-size="14">one week</text>
-   <g class="ar flow"><path d="M106 96C118 96 116 72 128 72"/><path d="M106 108H128"/><path d="M106 120C118 120 116 144 128 144"/></g>
-   <g class="box"><rect x="132" y="56" width="44" height="30" rx="5"/><rect x="132" y="93" width="44" height="30" rx="5"/><rect x="132" y="130" width="44" height="30" rx="5"/></g>
-   <g font-size="14" font-weight="700" text-anchor="middle" style="fill:var(--ink)"><text x="154" y="76">1</text><text x="154" y="113">2</text><text x="154" y="150">3</text></g>
-   <text x="132" y="180" class="s" font-size="14">in chunks</text>
-   <g class="ar flow"><path d="M176 71C190 71 188 100 202 100"/><path d="M176 108H202"/><path d="M176 145C190 145 188 116 202 116"/></g>
-   <rect class="shd" x="206" y="40" width="140" height="130" rx="12" fill="var(--tealband)"/>
-   <text x="218" y="66" class="t w" font-size="15">IT platform</text>
-   <g fill="var(--paper)"><rect x="216" y="78" width="120" height="24" rx="5"/><rect x="216" y="136" width="120" height="24" rx="5"/></g>
-   <rect class="pulse" x="216" y="107" width="120" height="24" rx="5" fill="var(--claret)"/>
-   <g font-size="14"><text x="224" y="95" style="fill:var(--ink)">last week</text><text x="224" y="124" class="oc" font-weight="700">this week</text><text x="224" y="153" style="fill:var(--ink)">next week</text></g>
-   <rect class="box" x="14" y="196" width="332" height="30" rx="15"/><text x="28" y="216" class="s" font-size="14" style="fill:var(--ink)">Next week not set up? It sends a warning.</text>
-  </svg></div><div class="cb"><p class="tags">n8n · GraphQL · REST</p><h3>Security findings sync</h3><p>Every week, an n8n workflow pulls the new vulnerability findings from the endpoint security tool, splits them into chunks the receiving system accepts and uploads them to the IT management platform. It warns the security lead a week ahead if the next upload has nowhere to go.</p><div class="links"><span>Private work</span><div class="stk"><button type="button" class="stk-b" aria-expanded="false" aria-controls="st-security">Tech stack</button><div class="stk-p" id="st-security" role="group" aria-label="Tech stack for Security findings sync"><p class="stk-h">Built with</p><ul><li style="--i:0">n8n</li><li style="--i:1">GraphQL</li><li style="--i:2">REST APIs</li><li style="--i:3">OAuth 2.0</li><li style="--i:4">JavaScript</li><li style="--i:5">CSV export</li><li style="--i:6">Scheduled runs</li><li style="--i:7">Email alerts</li></ul></div></div></div></div></article>
   <article class="pc" id="p-govern"><div class="dg"><svg viewBox="0 0 360 240" role="img" aria-labelledby="gv-t"><title id="gv-t">Changed workflows go to an LLM reviewer. Its findings, such as a typed-in key, a naming problem or the outside APIs a workflow calls, are posted to chat and emailed to the owners.</title>
    <rect class="box" x="30" y="30" width="72" height="84" rx="6"/><rect class="box" x="22" y="38" width="72" height="84" rx="6"/><rect class="box shd" x="14" y="46" width="72" height="84" rx="6"/>
    <g fill="none" stroke="var(--line)" stroke-width="2"><path d="M30 70h14M56 70h14M50 76v22"/></g>
@@ -744,7 +709,7 @@ html:not(.js) .panel{grid-area:auto;margin-bottom:22px}
       <g fill="var(--line)"><rect x="275" y="54" width="56" height="5" rx="2.5"/><rect x="275" y="124" width="56" height="5" rx="2.5"/><rect x="275" y="200" width="56" height="5" rx="2.5"/></g>
      </svg></div><div class="cb"><p class="tags">LangChain · Gemini 2.5 Flash</p><h3>Multi-agent content generator</h3><p>Three agents turn one product's data into at least 15 questions, an FAQ, a product page and a comparison page, all as strict JSON.</p><div class="links"><a href="https://github.com/pratyushks/Multi-Agent-Content-Generation-System" draggable="false" target="_blank" rel="noopener">Code ↗</a><div class="stk"><button type="button" class="stk-b" aria-expanded="false" aria-controls="st-content">Tech stack</button><div class="stk-p" id="st-content" role="group" aria-label="Tech stack for Multi-agent content generator"><p class="stk-h">Built with</p><ul><li style="--i:0">Python</li><li style="--i:1">LangChain</li><li style="--i:2">Gemini 2.5 Flash</li><li style="--i:3">Multi-agent orchestration</li><li style="--i:4">Structured JSON output</li></ul></div></div></div></div></article>
  </div>
- <div class="pnav"><button type="button" id="prev" aria-label="Previous project" aria-disabled="true">←</button><div class="pbar"><p class="pnum" id="pnum"><b>1</b> of 12</p><div class="ptrk" aria-hidden="true"><i id="pthumb"></i></div></div><button type="button" id="next" aria-label="Next project">→</button></div>
+ <div class="pnav"><button type="button" id="prev" aria-label="Previous project" aria-disabled="true">←</button><div class="pbar"><p class="pnum" id="pnum"><b>1</b> of 10</p><div class="ptrk" aria-hidden="true"><i id="pthumb"></i></div></div><button type="button" id="next" aria-label="Next project">→</button></div>
  </div></div>
 </section>
 
@@ -832,6 +797,12 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t)
 const range = (v, a, b) => clamp((v - a) / (b - a)), smooth = t => t * t * (3 - 2 * t);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+/* a phone or a tablet: a screen worked by a finger, with nothing that hovers. There the page keeps to what the browser does by
+   itself: a link goes straight to its place, the projects are a strip swiped by hand, and a drawing fades out where it stands
+   while the next one fades in. The glide, the pinned reel and the grains' flight between drawings are for screens with a pointer.
+   Some phones with a pen say they can hover, so a small screen that takes a finger counts as well. */
+const touchy = matchMedia('(hover: none) and (pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) <= 600);
+if (touchy) document.documentElement.classList.add('touchy');
 
 /* ---------- canvas: WebGL points, or plain 2D if WebGL is missing ---------- */
 const cv = $('#gl');
@@ -1274,7 +1245,8 @@ function readScroll() {
     /* two drawings in a row: the grains pour from one into the other. That waits for two things: the old text must be on its way
        under the header, and the line between the two parts of the page must have climbed into sight. The old drawing stands just
        above that line and the new one just below it, so both places are on the screen while the grains cross */
-    if (Nx) t += Math.min(range(out, .25, .85), range(secs[i].getBoundingClientRect().top, vh * .84, vh * .28));
+    if (Nx && touchy) { const nb = Nx.getBoundingClientRect(), inn = clamp((vh - nb.top) / Math.min(nb.height, vh - 74)); const go = smooth(range(out, .25, .85)); t += .5 * go + .5 * go * smooth(range(inn, .3, .75)); }
+    else if (Nx) t += Math.min(range(out, .25, .85), range(secs[i].getBoundingClientRect().top, vh * .84, vh * .28));
     else t += smooth(range(out, .15, .7));
   }
   { const k = stF < 1 ? smooth(stF) : 1; QX[0] = lerp(X0[stFrom], X0[cur], k); QY[0] = r.top + lerp(Y0[stFrom], Y0[cur], k); }
@@ -1355,7 +1327,7 @@ const HEAD = 74;
 let glide = null, jump = 0, backY = -1;
 function glideTo(y, T) {
   y = clamp(Math.round(y), 0, Math.max(0, document.documentElement.scrollHeight - innerHeight)); const d = y - scrollY;
-  if (reduced.matches || Math.abs(d) < 2) { glide = null; scrollTo(0, y); return; }
+  if (reduced.matches || touchy || Math.abs(d) < 2) { glide = null; scrollTo(0, y); return; }
   glide = { y0: scrollY, d, t: 0, T: T || clamp(.45 + Math.abs(d) / innerHeight * .14, .55, 1.3), far: !T && Math.abs(d) > innerHeight * 1.6 };
 }
 /* a hand on the page takes over from a glide at once */
@@ -1408,9 +1380,9 @@ function frame(now) {
      never carried across the text to the next place. Between two of them (and on a tall screen, wherever one is involved) the
      grains flow instead: each grain leaves its own spot in the old drawing at its own moment, crosses loose and dimmed, and
      settles into its own spot in the new one. Whatever part of a drawing is formed therefore always stands in that drawing's place. */
-  const a0 = !q0 || !!ART[q0], a1 = !!ART[q1], ft = f > 0 && (land ? a0 && a1 : a0 || a1), kq = f < .5 ? q0 : q1;
+  const a0 = !q0 || !!ART[q0], a1 = !!ART[q1], ft = f > 0 && (land ? a0 && a1 : a0 || a1), kq = f < .5 ? q0 : q1, fl = ft && !touchy;
   let cx, cy, unit, al, fx0 = 0, fy0 = 0, fu0 = 1, fx1 = 0, fy1 = 0, fu1 = 1, fa0 = 0, fa1 = 0, fs0 = 1, fs1 = 1, fsw = 0, fm0 = 0, fn0 = 0, fm1 = 0, fn1 = 0;
-  if (ft) {
+  if (fl) {
     /* a place that has left the screen is held just beyond that edge, so the grains come from where the drawing went */
     const off = (q, u) => { const e = EXT[QS[q]]; return Math.max(e[2] * u - 40, Math.min(H + e[3] * u + 40, QY[q])); };
     fu0 = holdU(q0); fu1 = holdU(q1); fx0 = QX[q0]; fx1 = QX[q1]; fy0 = off(q0, fu0); fy1 = off(q1, fu1);
@@ -1420,6 +1392,8 @@ function frame(now) {
     fsw = FSW0 * (fu0 + fu1) + FSW1 * Math.hypot(fm1 - fm0, fn1 - fn0);
     cx = f < .5 ? fx0 : fx1; cy = f < .5 ? fy0 : fy1; unit = f < .5 ? fu0 : fu1; al = f < .5 ? fa0 : fa1;
   }
+  /* under a finger: the old drawing fades out where it stands, and the next fades in where it stands */
+  else if (ft) { cx = QX[kq]; cy = QY[kq]; unit = holdU(kq); al = QDIM[kq] * smooth(Math.abs(2 * f - 1)); }
   else { const pe = !land ? fe : a1 ? smooth(clamp(f / .6)) : a0 ? smooth(clamp((f - .4) / .6)) : fe; cx = lerp(QX[q0], QX[q1], pe); cy = lerp(QY[q0], QY[q1], pe); unit = lerp(holdU(q0), holdU(q1), pe); al = lerp(QDIM[q0] * QF[q0], QDIM[q1] * QF[q1], fe); }
   let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9, ex0 = 1e9, ey0 = 1e9, ex1 = -1e9, ey1 = -1e9, n0 = 0, n1 = 0;
   const py = reduced.matches ? 0 : txs * .5, pxr = reduced.matches ? 0 : tys * .32, cpy = Math.cos(py), spy = Math.sin(py), cpx = Math.cos(pxr), spx = Math.sin(pxr);
@@ -1437,7 +1411,7 @@ function frame(now) {
   };
   for (let i = 0; i < N; i++) {
     const j = i * 3; let sx, sy, pers, z3, ali = al, szi = szk, at = -1;
-    if (ft) {
+    if (fl) {
       holdPt(q0, i, o0); holdPt(q1, i, o1);
       /* in flight the grains draw together into a stream, as sand does in the neck of a glass, and open out again as they land */
       const tt = smooth(clamp(f * (1 + FK) - RS[i] * FK)), w = Math.sin(tt * 3.1416), nk = 1 - FNECK * w, sw = w * fsw * (.8 + .2 * Math.sin(clock * 1.7 + PH[i] * 6.283));
@@ -1447,7 +1421,7 @@ function frame(now) {
       o0[3] += (o1[3] - o0[3]) * tt; o0[4] += (o1[4] - o0[4]) * tt; o0[5] += (o1[5] - o0[5]) * tt;
       ali = (fa0 + (fa1 - fa0) * tt) * (1 - fdm * w); szi = fs0 + (fs1 - fs0) * tt; at = tt < .03 ? 0 : tt > .97 ? 1 : 2;
     } else {
-      holdPt(q0, i, o0); if (f > 0) { holdPt(q1, i, o1); blend(o0, o1, f, i); }
+      if (ft) holdPt(kq, i, o0); else { holdPt(q0, i, o0); if (f > 0) { holdPt(q1, i, o1); blend(o0, o1, f, i); } }
       pj(o0, i, cx, cy, unit); sx = gx; sy = gy; pers = gp; z3 = gz;
     }
     if (push > .01) { const dx = sx - mx, dy = sy - my, d2 = dx * dx + dy * dy; if (d2 < R2) { const d = Math.sqrt(d2) + .001, k = (1 - d / R); sx += dx / d * k * k * R * .9 * push; sy += dy / d * k * k * R * .9 * push; } }
@@ -1458,7 +1432,7 @@ function frame(now) {
     if (gl) { OP[j] = sx / W * 2 - 1; OP[j + 1] = 1 - sy / H * 2; OP[j + 2] = size * 1.9; const q = i * 4; OC[q] = o0[3]; OC[q + 1] = o0[4]; OC[q + 2] = o0[5]; OC[q + 3] = a * .82; }
     else { ctx.fillStyle = `rgba(${o0[3] * 255 | 0},${o0[4] * 255 | 0},${o0[5] * 255 | 0},${a.toFixed(2)})`; const sd = size * 1.1; ctx.fillRect(sx * dpr - sd / 2, sy * dpr - sd / 2, sd, sd); }
   }
-  if (!ft) cv._box = [bx0, by0, bx1, by1, al, QS[kq], !f ? +a0 : a1 ? f : a0 ? 1 - f : 0];
+  if (!fl) cv._box = [bx0, by0, bx1, by1, al, QS[kq], ft ? +(!kq || !!ART[kq]) : !f ? +a0 : a1 ? f : a0 ? 1 - f : 0];
   else if (n0 >= n1) cv._box = [bx0, by0, bx1, by1, fa0, QS[q0], a0 ? n0 / N : 0];
   else cv._box = [ex0, ey0, ex1, ey1, fa1, QS[q1], a1 ? n1 / N : 0];
   if (gl) {
@@ -1507,8 +1481,8 @@ const reelAim = (f, d, k = .1) => d > 0 ? Math.ceil(f - k) : Math.floor(f + k);
 function fitReel() {
   const was = reelOn, f = was ? reelF() : -1;
   strip.style.transition = 'none'; reel.classList.remove('on'); reelOn = false; strip.style.height = '';
-  if (!reduced.matches) {
-    reelS = Math.round(clamp(.62 * (cardX(cards[1]) - cardX(cards[0])), 300, 480)); reel.style.setProperty('--rs', reelS + 'px');
+  if (!reduced.matches && !touchy) {
+    reelS = Math.round(clamp(.62 * (cardX(cards[1]) - cardX(cards[0])), 300, 480)); reel.style.setProperty('--rs', reelS + 'px'); reel.style.setProperty('--rn', cards.length - 1);
     reel.classList.add('on'); fitStrip();
     /* only where the pinned screen holds a whole card and the row under it, and no card has had to hide any of its text */
     reelOn = rpin.scrollHeight <= rpin.clientHeight + 1 && cards.every(c => c.scrollHeight <= c.clientHeight + 1);
