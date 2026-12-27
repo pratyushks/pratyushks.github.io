@@ -36,7 +36,17 @@ html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%;text-s
 html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f);font-optical-sizing:auto}
 a{color:inherit;text-underline-offset:3px}
-a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+/* the row of projects takes the keyboard as a whole (the arrow keys move it), and it is as wide as the window: a ring around
+   it would run off both sides and across the buttons under it. So the ring goes around the card in the middle (.mid). On a
+   narrow screen it runs along the inside of the card's edge, where it cannot leave the screen or be cut off by the row.
+   After a click, a tap or a drag the row is marked .nr and shows no ring until the arrow keys are used on it */
+.strip:focus-visible{outline:none}
+.strip:focus-visible:not(.nr) .pc.mid{outline:3px solid var(--amber);outline-offset:3px}
+@media (max-width:640px){.strip:focus-visible:not(.nr) .pc.mid{outline-offset:-3px}}
+/* where a click or a tap made the page jump, the focus goes too, but no ring is drawn there (.nr). The ring is for
+   people who move with the keyboard */
+.nr:focus-visible{outline:none}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:.98}
 section[id]{scroll-margin-top:0}
@@ -1507,6 +1517,7 @@ const syncStrip = () => {
   pRaf = 0; if (strip.scrollTop) strip.scrollTop = 0;
   const i = nearCard(strip.scrollLeft); if (i === pIdx) return; pIdx = i;
   pnum.innerHTML = `<b>${i + 1}</b> of ${cards.length}`; pthumb.style.setProperty('--i', i);
+  cards.forEach((c, k) => c.classList.toggle('mid', k === i));      /* the card that carries the row's focus ring */
   prevB.setAttribute('aria-disabled', String(!i)); nextB.setAttribute('aria-disabled', String(i === cards.length - 1)); fitStrip();
 };
 strip.addEventListener('scroll', () => { if (!pRaf) pRaf = requestAnimationFrame(syncStrip); }, { passive: true });
@@ -1553,6 +1564,15 @@ prevB.addEventListener('click', () => stepCard(-1));
 nextB.addEventListener('click', () => stepCard(1));
 /* in the reel the keyboard reaches every card too: the arrow keys on the strip, and Tab into a card brings that card to the middle */
 strip.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d || !reelOn || e.target !== strip) return; e.preventDefault(); stepCard(d); });
+/* the row's ring is for the keyboard. A click, a tap or a drag focuses the row as well, and the browser would draw the ring
+   at the next key press, whatever the key: so a row focused by a pointer is marked .nr, and the mark comes off when the left
+   or right arrow key is used on it or the focus moves on. It stays while another tab or app is in front (the row is then
+   still the active element) */
+{ let away = false;
+  strip.addEventListener('focus', () => { if (away) { away = false; return; } let kb = true; try { kb = strip.matches(':focus-visible'); } catch (_) {} strip.classList.toggle('nr', !kb); });
+  strip.addEventListener('blur', () => { away = document.activeElement === strip; if (!away) strip.classList.remove('nr'); });
+  strip.addEventListener('pointerdown', () => { if (document.activeElement === strip) strip.classList.add('nr'); }, { passive: true });
+  strip.addEventListener('keydown', e => { if (e.target === strip && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) strip.classList.remove('nr'); }); }
 strip.addEventListener('focusin', e => { const c = e.target.closest('.pc'); if (!reelOn || !c || e.target === c) return; const i = cards.indexOf(c); if (i !== Math.round(reelF())) glideTo(yCard(i), .5); });
 /* dragging: with a mouse the picture and the gaps move the strip and the words stay free to be selected; in the reel a finger
    swiping sideways moves it too. On release the strip eases to the card the throw would have ended on */
@@ -1614,7 +1634,14 @@ tabs.forEach((b, i) => {
 });
 /* ---------- links inside the page: one glide for all of them ---------- */
 const yOf = el => el.getBoundingClientRect().top + scrollY;
-function goTo(id) {
+/* where a jump lands, the keyboard focus goes too, so that Tab carries on from there. After a click or a tap (ptr) no ring
+   is drawn around it: it is marked .nr until the focus moves on. A jump made with the keyboard shows the ring */
+const focusOn = (el, ptr) => { el.classList.toggle('nr', !!ptr); el.focus({ preventScroll: true }); };
+/* the mark comes off when the focus really moves on. When the whole window loses the focus (another tab or app in front)
+   the element is still the active one, and the mark stays, or the ring would be standing there on the way back */
+document.addEventListener('focusout', e => { if (e.target.classList && document.activeElement !== e.target) e.target.classList.remove('nr'); });
+document.addEventListener('focusin', e => { document.querySelectorAll('.nr').forEach(m => { if (m !== e.target) m.classList.remove('nr'); }); });
+function goTo(id, ptr) {
   const el = id === '#top' ? null : $(id); if (id !== '#top' && !el) return false;
   let y = 0;
   if (el) {
@@ -1625,7 +1652,7 @@ function goTo(id) {
     else y = yOf(el);
     el.tabIndex = -1;
   }
-  glideTo(y); (el || $('.nm')).focus({ preventScroll: true });
+  glideTo(y); focusOn(el || $('.nm'), ptr);
   try { history.replaceState(null, '', id === '#top' ? location.pathname + location.search : id); } catch (e) {}
   return true;
 }
@@ -1633,13 +1660,13 @@ document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href^="#"]');
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const y = scrollY, up = !!a.closest('.panel');
-  if (!goTo(a.getAttribute('href'))) return;
+  if (!goTo(a.getAttribute('href'), e.detail > 0)) return;      /* detail is 0 when the click was made with the keyboard */
   e.preventDefault(); setMenu(false); setBack(up ? y : -1);
 });
 /* the way back to "What should I build for you?" after one of its links */
 const back = $('#back');
 function setBack(y) { backY = y; back.classList.toggle('on', y >= 0); }
-back.addEventListener('click', () => { const y = backY; setBack(-1); glideTo(y); tabs[pk].focus({ preventScroll: true }); });
+back.addEventListener('click', e => { const y = backY; setBack(-1); glideTo(y); focusOn(tabs[pk], e.detail > 0); });
 /* the list of sections on a narrow screen */
 const mbtn = $('#mbtn'), menu = $('#menu');
 function setMenu(on) { if (menu.classList.contains('open') === on) return; menu.classList.toggle('open', on); mbtn.setAttribute('aria-expanded', String(on)); $('path', mbtn).setAttribute('d', on ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'); }
