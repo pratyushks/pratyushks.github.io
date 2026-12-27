@@ -195,7 +195,7 @@ main,header{position:relative;z-index:1}
 .about h2{font-size:var(--hd);max-width:15em;text-wrap:balance}
 .abw{display:grid;gap:clamp(26px,3.4vw,52px)}
 .say{font-size:clamp(21px,2.25vw,32px);line-height:1.27;font-weight:500;letter-spacing:-.012em;max-width:35em;text-wrap:pretty}
-.say span{color:#fff1ea40;transition:color .4s}
+.say span{color:#fff1ea7a;transition:color .4s}
 .say span.lit{color:var(--ink)}
 .ab-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);border-top:1.5px solid var(--line);padding-top:clamp(22px,2.6vw,36px)}
 .ab-i{display:grid;gap:12px;align-content:start}
@@ -331,7 +331,7 @@ main,header{position:relative;z-index:1}
 }
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
  .pc{animation:pass linear both;animation-timeline:view(inline)}
- @keyframes pass{0%{transform:perspective(1100px) rotateY(-32deg) scale(.84);opacity:.45}42%,58%{transform:perspective(1100px) rotateY(0) scale(1);opacity:1}100%{transform:perspective(1100px) rotateY(32deg) scale(.84);opacity:.45}}
+ @keyframes pass{0%{transform:perspective(1100px) rotateY(-32deg) scale(.84);opacity:.5}42%,58%{transform:perspective(1100px) rotateY(0) scale(1);opacity:1}100%{transform:perspective(1100px) rotateY(32deg) scale(.84);opacity:.5}}
 }}
 .dg text{font-family:var(--f)}
 .t{font-size:17px;font-weight:700;fill:var(--ink)}
@@ -822,6 +822,11 @@ const cv = $('#gl');
 let gl = null, ctx = null;
 try { gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true }); } catch (e) {}
 if (!gl) ctx = cv.getContext('2d');
+/* a machine with no graphics chip works WebGL out on its processor, and handing each finished frame to the page keeps the page
+   busy. There (soft) the drawing is made at half the sharpness and on every second frame, so the page stays quick to answer.
+   It is the same drawing with the same grains. Everywhere else nothing changes */
+let soft = false, miss = true;
+if (gl) try { const x = gl.getExtension('WEBGL_debug_renderer_info'); soft = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER))); } catch (e) {}
 const small = Math.min(innerWidth, innerHeight) < 600;
 const N = gl ? (small ? 4600 : 9000) : 2400;
 
@@ -834,6 +839,12 @@ const dim = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
 const mixc = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 const ball = r => { const u = rnd() * 2 - 1, th = rnd() * 6.2832, s = Math.sqrt(1 - u * u), k = r * (rnd() < .7 ? 1 : Math.cbrt(rnd())); return [s * Math.cos(th) * k, u * k, s * Math.sin(th) * k]; };
 
+/* the drawings are worked out after the page has been shown: one at a time, each in a turn of its own (a job), so the page
+   never waits on them and can be read, scrolled and clicked while they are made. The jobs run in the order they are written
+   here, which is the order the drawings were always made in, so every grain lands where it always did. RDY says that all
+   of them are there: nothing is placed or drawn before that */
+const JOBS = []; let RDY = false;
+const JOB = f => { JOBS.push(f); };
 const SA = [], SB = [], SC = [];
 const PH = new Float32Array(N), RS = new Float32Array(N), SZ = new Float32Array(N), RN = new Float32Array(N * 3);
 for (let i = 0; i < N; i++) { PH[i] = rnd(); RS[i] = rnd(); SZ[i] = 1.3 + rnd() * rnd() * 3.2; const b = ball(1); RN[i * 3] = b[0]; RN[i * 3 + 1] = b[1]; RN[i * 3 + 2] = b[2]; }
@@ -865,7 +876,7 @@ const LOOSE = [
   { p: [-.9, -.94, .3], r: [1.15, 0, 0], c: PINK, bob: 0, k: .8 }
 ];
 const FLAG = [[0, 1, AMBER], [2, -1, PINK], [4, 1, TEAL], [4, -1, HOT], [6, 1, PINK], [6, -1, AMBER], [2, 1, HOT]];
-make((i, q) => {
+JOB(() => make((i, q) => {
   if (q < .74) {
     const pos = q / .74 * STK.ws; let l = 0; while (l < STK.blk.length - 1 && STK.blk[l + 1].w0 <= pos) l++;
     const g = STK.blk[l], v = pos - g.w0, base = g.c || CREAM; let x, y = g.y, z, col;
@@ -903,7 +914,7 @@ make((i, q) => {
   const x = F[1] > 0 ? ((fi * 53 % 10) / 10 - .5) * .6 + row * .017 : -g.w / 2 - al, z = F[1] > 0 ? g.d / 2 + al : ((fi * 37 % 10) / 10 - .3) * .4 + row * .017;
   const c = Math.cos(g.ang), n = Math.sin(g.ang), X = g.cx + x * c + z * n, Z = g.cz - x * n + z * c;
   return { a: [X * cY0 + Z * sY0, g.y + g.th * (.35 + .4 * ((fi * 7 % 5) / 4)), -X * sY0 + Z * cY0], c: F[2] };
-});
+}));
 /* shapes 1 to 3 are drawn as strokes: each stroke gets grains in proportion to its length, so every line is evenly dense */
 const TG = [], GP = [];
 const rotY = (p, a) => { const c = Math.cos(a), n = Math.sin(a); return [p[0] * c + p[2] * n, p[1], -p[0] * n + p[2] * c]; };
@@ -930,7 +941,7 @@ function draw(list, yaw = 0) {
 }
 const YB = -.56;
 /* 1 · an agent at work: the plan on a clipboard, the agent in the middle, and the tools it calls */
-(() => {
+JOB(() => {
   const y0 = -.7, L = [];
   /* the agent: a block hovering over its pad, with work going round it in a loop */
   const core = [box([0, -.36, 0], .42, .42, .42, HOT, YB, 1.5)], Pc = frameAt([0, -.36, 0], YB);
@@ -956,9 +967,9 @@ const YB = -.56;
   /* the calls going out along the floor and the results coming back */
   [[-.92, .14], [-.52, .62], [.42, .62], [.94, .1]].forEach(([x, z]) => { const d = Math.hypot(x, z), a = [x / d * .4, y0, z / d * .4], e = [x, y0, z]; L.push(seg(a, e, dim(CREAM, .35)), flowS(a, e, TEAL, .5, .002)); });
   draw(L);
-})();
+});
 /* 2 · a workflow as a line: pages ride the belt past a trigger, a model, a person's stamp, and out */
-(() => {
+JOB(() => {
   const y0 = -.76, yb = -.26, zb = .2, L = [], x0 = -1.15, x1 = 1.15;
   L.push(seg([x0, yb, zb], [x1, yb, zb], CREAM, 1.5), seg([x0, yb, -zb], [x1, yb, -zb], dim(CREAM, .55)), seg([x0, yb - .07, zb], [x1, yb - .07, zb], dim(CREAM, .6)), seg([x1, yb, zb], [x1, yb, -zb], CREAM), seg([x1, yb, zb], [x1, yb - .07, zb], CREAM));
   for (let x = -.86; x < 1.0; x += .115) L.push(seg([x, yb, zb], [x, yb, -zb], dim(CREAM, .2), .7));
@@ -979,9 +990,9 @@ const YB = -.56;
   const P4 = frameAt([1.16, yb - .07, 0]);
   L.push(box([1.16, yb - .07, 0], .44, .34, .58, PINK, 0, 1.3), rectP((x, y) => P4(x, y, .291), -.11, .1, .11, .25, CREAM, 1.3), poly([P4(-.11, .25, .291), P4(0, .16, .291), P4(.11, .25, .291)], CREAM, 1.3));
   draw(L, -.36);
-})();
+});
 /* 3 · retrieval as a drawer of index cards: three cards lift out, and the answer is written from them */
-(() => {
+JOB(() => {
   const GY = -.6, y0 = -.84, rim = -.46, L = [], w = .46, d = .8;
   L.push(box([0, y0, 0], w * 2, rim - y0, d * 2, CREAM, 0, 1.3));
   const Pf = (x, y) => [x, y0 + y, d + .001];
@@ -999,9 +1010,9 @@ const YB = -.56;
     poly([Pq(-.26, 0), Pq(.26, 0), Pq(.26, .28), Pq(-.26, .28)], PINK, 1.5, true), poly([Pq(.1, 0), Pq(.2, -.1), Pq(.2, 0)], PINK, 1.5), arcP(Pq, 0, .17, .05, 3.3, -.9, CREAM, 2.5), seg(Pq(.02, .125), Pq(0, .09), CREAM, 2.5), seg(Pq(0, .055), Pq(0, .045), CREAM, 6),
     tops.map(t => flowS(t, Pa(-.3 + tops.indexOf(t) * .22, 0), TEAL, .45, .002)), flowS(Pq(.2, -.1), rotY([0, rim + .2, -.2], GY), PINK, .45, .002)]));
   draw(L, GY);
-})();
+});
 /* 4 · models: the bars so far stand solid, the bars to come hover as outlines, and the line runs on past today */
-(() => {
+JOB(() => {
   const y0 = -.74, L = [], hx = [-1.04, -.77, -.5, -.23, .04], hh = [.24, .36, .31, .48, .58], fx = [.46, .73, 1.0], fh = [.7, .84, 1.0], xt = .25;
   L.push(seg([-1.24, y0, .16], [1.2, y0, .16], dim(CREAM, .8), 1.2), seg([-1.24, y0, -.16], [1.2, y0, -.16], dim(CREAM, .3)), seg([-1.24, y0, .16], [-1.24, y0, -.16], dim(CREAM, .5)));
   /* the scale standing at the back */
@@ -1029,17 +1040,17 @@ const YB = -.56;
   L.push(rectP(Pt, -.3, -.19, .3, .19, AMBER, 1.3), seg(Pt(-.3, -.09), Pt(.3, -.09), AMBER), [0, .09].map(z => seg(Pt(-.3, z), Pt(.3, z), dim(CREAM, .45))), [-.1, .1].map(x => seg(Pt(x, -.19), Pt(x, .19), dim(CREAM, .45))));
   L.push(flowS(Pt(0, -.19), Pm(0, 0), dim(CREAM, .8), .45, .002));
   draw(L, -.42);
-})();
+});
 /* 5 · dust behind the reading sections */
-make(() => ({ a: [(rnd() - .5) * 6.4, (rnd() - .5) * 4, (rnd() - .5) * 3 - .5], c: dim(pick(), .42) }));
+JOB(() => make(() => ({ a: [(rnd() - .5) * 6.4, (rnd() - .5) * 4, (rnd() - .5) * 3 - .5], c: dim(pick(), .42) })));
 /* 6 · a timeline: one lit strand running up the page, the rest falls back as dust */
-make((i, q) => {
+JOB(() => make((i, q) => {
   if (q < .12) { const jx = gauss() * .006, jz = gauss() * .006; return { a: [jx, -1.3, jz], b: [jx, 1.3, jz], c: dim(rnd() < .6 ? CREAM : PINK, .6) }; }
   if (q < .38) return { a: [gauss() * .07, (rnd() * 2 - 1) * 1.25, gauss() * .07], c: dim(pick(), .5) };
   return { a: [-.6 + rnd() * 4.8, (rnd() * 2 - 1) * 1.25, -1.5 + rnd() * 2], c: dim(pick(), .26) };
-});
+}));
 /* 7 · the paper's three kinds of media, each under inspection: a photo, a run of video frames, a sound wave */
-(() => {
+JOB(() => {
   const L = [], tick = (P, x, y, a, c) => poly([P(x - a, y), P(x - a * .3, y - a * .7), P(x + a, y + a * .8)], c, 2.6), cross = (P, x, y, a, c) => [seg(P(x - a, y - a), P(x + a, y + a), c, 2.6), seg(P(x - a, y + a), P(x + a, y - a), c, 2.6)];
   /* the photo: a face, the box a detector draws round it, and its verdict */
   const Pp = (x, y) => [-.62 + x, .4 + y, 0];
@@ -1056,9 +1067,9 @@ make((i, q) => {
   for (let b = 0; b < 48; b++) { const x = -1.1 + b * 2.2 / 47, amp = .05 + .27 * Math.abs(Math.sin(b * .37) * Math.sin(b * .113 + 1.1)), sus = b > 29 && b < 37; L.push(seg([x, -.62 - amp, 0], [x, -.62 + amp, 0], sus ? HOT : mixc(TEAL, CREAM, amp * 2.2), 1.2)); }
   { const x0 = -1.1 + 29.5 * 2.2 / 47, x1 = -1.1 + 36.5 * 2.2 / 47; L.push(poly([[x0, -.2, 0], [x0, -.15, 0], [x1, -.15, 0], [x1, -.2, 0]], AMBER, 2)); }
   draw(L);
-})();
+});
 /* 8 · the closing picture: a laptop on a desk. The visitor's process and data fly in as two cards, and a new message stands first in the inbox */
-(() => {
+JOB(() => {
   const y0 = -.74, L = [], lx = .5, lz = .3;
   /* the desk */
   L.push(box([0, y0 - .06, lz], 2.9, .06, 1.15, dim(CREAM, .5), 0, 1));
@@ -1088,9 +1099,9 @@ make((i, q) => {
   L.push([-.08, .05, .18].map(x => rectP(Pn, x - .035, -.09, x + .035, -.02, dim(AMBER, .9), 1.6)), seg(Pn(-.045, -.055), Pn(.015, -.055), dim(CREAM, .6)), seg(Pn(.085, -.055), Pn(.145, -.055), dim(CREAM, .6)), seg(Pn(-.13, .06), Pn(.2, .06), dim(CREAM, .5)), seg(Pn(-.13, .12), Pn(.08, .12), dim(CREAM, .5)));
   L.push(seg(Pn(.34, .2), Pn(.47, -.16), PINK, 2), seg(Pn(.37, .21), Pn(.5, -.15), PINK, 2), poly([Pn(.34, .2), Pn(.335, .26), Pn(.37, .21)], CREAM, 2));
   draw(L, -.4);
-})();
+});
 /* 9 · the picker's first answer: an agent node on a workflow canvas, its tools hanging off it, a person before anything is sent */
-(() => {
+JOB(() => {
   const L = [], dy = -.1, F = (x, y) => [x, y + dy, .046], slab = (x, y, w, h, c) => box([x, y - h / 2 + dy, 0], w, h, .09, c, 0, 1.3);
   const wire = (a, b) => { const pts = []; for (let k = 0; k <= 8; k++) { const u = k / 8; pts.push([a[0] + (b[0] - a[0]) * u, a[1] + dy + (b[1] - a[1]) * u * u * (3 - 2 * u), 0]); } const o = [poly(pts, dim(CREAM, .5))]; for (let k = 0; k < 8; k++) o.push(flowS(pts[k], pts[k + 1], TEAL, .5, .002)); return o; };
   /* the trigger */
@@ -1113,9 +1124,9 @@ make((i, q) => {
   L.push(slab(1.12, -.02, .32, .3, CREAM), rectP(F, 1.03, -.1, 1.21, .06, AMBER, 1.5), seg(F(1.03, .01), F(1.21, .01), AMBER, 1.5), seg(F(1.03, -.045), F(1.21, -.045), dim(CREAM, .6)), seg(F(1.09, -.1), F(1.09, .06), dim(CREAM, .6)));
   L.push(wire([-.91, .3], [-.63, .3]), wire([.03, .3], [.31, .3]), wire([.65, .3], [.96, .62]), wire([.65, .3], [.96, -.02]));
   draw(L, -.3);
-})();
+});
 /* 10 · the picker's second answer: a chat window that answers from the binders on the shelves beside it */
-(() => {
+JOB(() => {
   const L = [], Pc = frameAt([-.52, -.72, .12], .16, -.05), tops = [];
   L.push(rectP(Pc, -.58, 0, .58, 1.4, CREAM, 1.4), seg(Pc(-.58, 1.24), Pc(.58, 1.24), dim(CREAM, .6)), seg(Pc(-.48, 1.32), Pc(-.2, 1.32), PINK, 2.2));
   /* the question, the answer with its sources marked, and the box to type in */
@@ -1129,9 +1140,9 @@ make((i, q) => {
   });
   L.push(flowS(tops[0][0], Pc(-.34, .36), AMBER, .5, .002), flowS(tops[1][0], Pc(-.16, .47), HOT, .5, .002));
   draw(L, -.28);
-})();
+});
 /* 11 · the picker's third answer: a forest of decision trees, one record running down to its leaf */
-(() => {
+JOB(() => {
   const L = [], R = [0, .6], M = [[-.5, .1], [.5, .1]], F = [[-.78, -.42], [-.24, -.42], [.24, -.42], [.78, -.42]];
   const tree = (ox, oy, z, ghost) => {
     const c = ghost ? dim(CREAM, .26) : CREAM, k = ghost ? .7 : 1.3, node = (q, col) => box([ox + q[0], oy + q[1] - .08, z], .22, .16, .16, col, 0, k), top = q => [ox + q[0], oy + q[1] + .08, z], bot = q => [ox + q[0], oy + q[1] - .08, z];
@@ -1152,7 +1163,7 @@ make((i, q) => {
   const Po = (x, y) => [.36 + x, -.82 + y, .12];
   L.push(rectP(Po, -.2, -.08, .2, .08, TEAL, 1.5), poly([Po(-.13, 0), Po(-.1, -.03), Po(-.04, .04)], CREAM, 2.6), seg(Po(.02, 0), Po(.14, 0), CREAM, 2), flowS(bot(F[2]), Po(-.1, .08), TEAL, .5, .002));
   draw(L, -.34);
-})();
+});
 
 /* per shape: how it stands and turns, and the room it needs */
 const NS = 12;
@@ -1180,7 +1191,7 @@ const setU = s => U0[s];
 const placeL = (q, s, u, sec, bot, vh) => { const e = EXT[s], hh = (e[3] - e[2]) * u / 2; PP[0] = Math.max(AX0[q] - e[0] * u, Math.min(AX1[q] - e[1] * u, QXD[q])); PP[1] = Math.max(sec.top + 20 + hh, Math.min(bot - hh, vh * .5 + 28)) + midY(s) * u; };
 const placeT = (b, s, u) => { PP[0] = b.left + b.width / 2 - midX(s) * u; PP[1] = b.top + b.height / 2 + midY(s) * u; };
 function layout() {
-  W = cv.clientWidth; H = cv.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2); land = !mqTall.matches;
+  W = cv.clientWidth; H = cv.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2) * (soft ? .5 : 1); land = !mqTall.matches;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   if (gl) gl.viewport(0, 0, cv.width, cv.height);
   const vh = innerHeight, g = Math.max(18, .02 * W), bar = $('.set', stage);
@@ -1192,6 +1203,7 @@ function layout() {
     else if (s === 6) { const b = nd0.getBoundingClientRect(); QX[q] = b.left + b.width / 2; QY[q] = .5 * H; QU[q] = H / 2; }
   }
   stage.dataset.fit = 0; stage.style.removeProperty('--hk');
+  /* before the drawings are there (RDY), only the words are fitted: placing a drawing needs its measurements */
   if (land) {
     /* a short window: the captions are centred, so one that is too tall would reach under the header or into the bar.
        Scenes two to five have no line to give up, so all the headings shrink a step at a time until those four fit.
@@ -1200,6 +1212,7 @@ function layout() {
       let hk = 1; while (hk > .62 && !rest()) { hk -= .04; stage.style.setProperty('--hk', hk.toFixed(2)); }
       let k = 0; while (k < 3 && !fits(caps[0])) stage.dataset.fit = ++k;
       if (k < 2 && !rest()) stage.dataset.fit = 2; }
+    if (!RDY) return;
     /* the opening: right of the text, between the header and the bar */
     const top = 72, bot = bar.offsetTop - 12;
     for (let i = 0; i < 5; i++) { const x0 = caps[i].offsetLeft + caps[i].offsetWidth + 12, u = Math.min(LUS[i] * .94, fitU(W - g - x0, bot - top, i) * .97), e = EXT[i]; U0[i] = u; X0[i] = Math.max(x0 - e[0] * u, Math.min(W - g - e[1] * u, .69 * W)); Y0[i] = (top + bot) / 2 + midY(i) * u; }
@@ -1211,7 +1224,7 @@ function layout() {
       if (q === SLOT) { for (const k of PK) LUS[k] = fit(k); QU[q] = LUS[QS[q]]; } else QU[q] = fit(QS[q]);
     }
     QXD[NQ - 1] = .72 * W; QXD[NQ - 4] = .275 * W;
-  } else {
+  } else if (RDY) {
     const top = bar.offsetTop + bar.offsetHeight + 12;
     for (let i = 0; i < 5; i++) { const bot = caps[i].offsetTop - 18, h = Math.max(90, bot - top), u = fitU(.9 * W, h, i), e = EXT[i]; U0[i] = u; X0[i] = .5 * W - midX(i) * u; Y0[i] = bot - (h - (e[3] - e[2]) * u) * .4 + e[2] * u; }
   }
@@ -1229,6 +1242,11 @@ if (gl) {
   gl.linkProgram(prog); gl.useProgram(prog);
   bufP = gl.createBuffer(); bufC = gl.createBuffer();
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0, 0, 0, 0);
+  /* the graphics side gets its drawing code ready on the first thing it is asked to draw, which can take a while. One grain
+     with no light in it, drawn now, has that done while the drawings are being worked out, not inside the first real frame */
+  { gl.bindBuffer(gl.ARRAY_BUFFER, bufP); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 2]), gl.DYNAMIC_DRAW); const la = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufC); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(4), gl.DYNAMIC_DRAW); const lc = gl.getAttribLocation(prog, 'c'); gl.enableVertexAttribArray(lc); gl.vertexAttribPointer(lc, 4, gl.FLOAT, false, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, 1); gl.flush(); }
 }
 
 /* ---------- scroll: which hold, and how far into the next ---------- */
@@ -1413,6 +1431,9 @@ function frame(now) {
   /* the clearing the pointer opens in the grains */
   const R = Math.max(45, Math.min(W, H) * .08), R2 = R * R, push = reduced.matches ? 0 : pAct, szk = clamp(unit / 300, .62, 1.25) * dpr, bz = burst + jump * .85;
   flow = clock * .22; { const ph = ((flow - .6636) * 6 % 1 + 1) % 1; press = Math.max(0, 1 - Math.min(ph, 1 - ph) * 5); }
+  /* on a machine without a graphics chip every second frame is left undrawn. Everything above still runs on every frame, so
+     the page's own motion (the reel, a glide, the words that light up) is as smooth as anywhere */
+  if (soft && (miss = !miss)) return;
   if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
   /* a grain of a drawing that stands at px, py: where it is on the screen (gx, gy), how near (gp), how deep (gz) */
   let gx = 0, gy = 0, gp = 1, gz = 0; const fdm = land ? FDIM : FDIMT;
@@ -1456,14 +1477,20 @@ function frame(now) {
   }
 }
 /* how far each drawing reaches from its centre, at both ends of its sway */
-for (let s = 0; s < NS; s++) {
+for (let s = 0; s < NS; s++) JOB(() => {
   const e = EXT[s] = [9, -9, 9, -9];
   for (const yaw of [-SWAY[s], 0, SWAY[s]]) { ca[s] = Math.cos(yaw); sa[s] = Math.sin(yaw); cb[s] = Math.cos(TILT[s]); sb[s] = Math.sin(TILT[s]);
     for (let i = 0; i < N; i++) { shapePt(s, i, o0); const p = 4 / (4 - Math.min(3.2, o0[2])), x = o0[0] * p, y = o0[1] * p; if (x < e[0]) e[0] = x; if (x > e[1]) e[1] = x; if (y < e[2]) e[2] = y; if (y > e[3]) e[3] = y; } }
-}
+});
 layout(); addEventListener('resize', layout);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-requestAnimationFrame(frame);
+/* the last job: every drawing is made and measured, so place them and start drawing */
+JOB(() => { RDY = true; layout(); requestAnimationFrame(frame); });
+/* one job to a turn. A message to oneself is the quickest way to ask the browser for the next turn: it comes after
+   whatever the browser has waiting, a paint or a click, and is not held back the way a timer is */
+{ const ch = new MessageChannel(); let k = 0;
+  ch.port1.onmessage = () => { JOBS[k++](); if (k < JOBS.length) ch.port2.postMessage(0); else ch.port1.close(); };
+  ch.port2.postMessage(0); }
 
 /* ---------- controls ---------- */
 
